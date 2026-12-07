@@ -984,6 +984,8 @@ function handleDriveImgError(imgEl, fileId){
   // 모든 대체 경로도 실패 -> 안내 문구로 교체
   const wrap = imgEl.closest(".thumb") || imgEl.parentElement;
   if(wrap){
+    const rm = wrap.querySelector(".rm");   // 수정 화면의 × (빼기) 버튼은 남겨둔다
+    setTimeout(() => { if(rm && !wrap.contains(rm)) wrap.appendChild(rm); }, 0);
     wrap.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:60px;padding:6px;text-align:center;">
       <span style="font-size:11px;color:var(--text-muted);">사진을 불러올 수 없습니다</span>
       <a href="https://drive.google.com/file/d/${fileId}/view" target="_blank" style="font-size:11px;color:var(--primary);margin-top:3px;">원본 열기</a>
@@ -1196,6 +1198,8 @@ function manualSections(){
       <h5>잘못 등록했을 때 — 수정 · 삭제</h5>
       <ul class="mn-list">
         <li><b>수정</b>은 <b>등록한 본인</b> 또는 <b>마스터관리자</b>만 할 수 있습니다. [현황] 또는 [점검/확인]에서 해당 건을 열고 <span class="mn-key">수정</span> 버튼을 누르세요.</li>
+        <li>고칠 수 있는 항목: 변경일자 · 고객사 · 차종/라인 · 4M · 내용 · 변경 전/후 · <b>변경 전/후 첨부(추가 · 빼기)</b> · 후행담당자(추가 · 빼기). 등록자 정보와 문서번호는 바꿀 수 없습니다(등록자 정보는 관리자만).</li>
+        <li><b>점검이 완료된 건은 관리자만 수정</b>할 수 있습니다. 점검한 내용과 기록이 달라지지 않게 하기 위해서입니다. 고칠 것이 있으면 관리자에게 요청하세요.</li>
         <li><b>삭제</b>는 <b>마스터관리자</b>만 가능합니다.</li>
         <li>수정 내역은 <b>변경이력</b>으로 별도 기록됩니다. 임의 수정은 삼가주세요.</li>
       </ul>
@@ -1418,7 +1422,7 @@ function manualSections(){
     </div>
     <div class="mn-card">
       <h5>변경일자를 잘못 넣었습니다.</h5>
-      <p><b>등록한 본인 또는 마스터관리자</b>가 수정할 수 있습니다. [현황] 또는 [점검/확인]에서 해당 건을 열고 <span class="mn-key">수정</span>을 누르세요. 수정 내역은 변경이력으로 남습니다.</p>
+      <p><b>점검 전에는 등록한 본인 또는 마스터관리자</b>가 수정할 수 있습니다(첨부 추가 · 빼기 포함). <b>점검이 끝난 건은 관리자만</b> 수정할 수 있습니다. [현황] 또는 [점검/확인]에서 해당 건을 열고 <span class="mn-key">수정</span>을 누르세요. 수정 내역은 변경이력으로 남습니다.</p>
     </div>
     <div class="mn-card">
       <h5>날짜 칸에 키보드로 입력이 안 됩니다.</h5>
@@ -2312,6 +2316,12 @@ function bindRegisterTab(){
 }
 
 /* ---------- 탭: 점검/확인 ---------- */
+/* 등록내용 수정 권한: 관리자는 항상, 등록자 본인은 '점검 완료 전'까지만
+   (점검한 내용과 화면 내용이 달라지면 이력을 믿을 수 없게 되므로 점검 후에는 관리자만 수정) */
+function canEditItem(it){
+  if(isAdmin()) return true;
+  return !!currentUser && it.regName === currentUser.name && it.status !== "점검완료";
+}
 function canProcessInspection(it){
   if(isAdmin()) return true;
   const names = String(it.followName || "").split(",").map(n => n.trim());
@@ -2625,7 +2635,7 @@ function openInspectModal(id){
           <div class="thumbs" id="i-thumbs"></div>
         </div>
         <div class="modal-actions">
-          ${isAdmin() ? `<button class="btn btn-danger" id="insp-delete">삭제</button>` : ""}${(isAdmin() || it.regName === currentUser.name) ? `<button class="btn" id="insp-edit">등록내용 수정</button>` : ""}
+          ${isAdmin() ? `<button class="btn btn-danger" id="insp-delete">삭제</button>` : ""}${canEditItem(it) ? `<button class="btn" id="insp-edit">등록내용 수정</button>` : ""}
           <button class="btn" id="insp-cancel">취소</button>
           <button class="btn btn-primary" id="insp-save">저장</button>
         </div>
@@ -2635,7 +2645,7 @@ function openInspectModal(id){
   document.getElementById("insp-cancel").onclick = close;
   document.getElementById("insp-overlay").onclick = (e) => { if(e.target.id==="insp-overlay" && overlayPressStartedOn(e.target)) close(); };
   bindLightbox(root);
-  if(isAdmin() || it.regName === currentUser.name){
+  if(canEditItem(it)){
     document.getElementById("insp-edit").onclick = () => { close(); openEditModal(it.id); };
   }
   if(isAdmin()){
@@ -2926,7 +2936,7 @@ function openDetailModal(id){
         </dl>` : ""}
         ` : ""}
         <div class="modal-actions">
-          ${isAdmin() ? `<button class="btn btn-danger" id="dt-delete">삭제</button>` : ""}${(isAdmin() || it.regName === currentUser.name) ? `<button class="btn" id="dt-edit">수정</button>` : ""}
+          ${isAdmin() ? `<button class="btn btn-danger" id="dt-delete">삭제</button>` : ""}${canEditItem(it) ? `<button class="btn" id="dt-edit">수정</button>` : ""}
           ${it.status === "점검완료" && it.inspResult === "NG" && canProcessInspection(it) ? `<button class="btn btn-accent" id="dt-ng">재발방지 대책</button>` : ""}
           <button class="btn" id="dt-dl">다운로드</button>
           <button class="btn btn-primary" id="dt-close">닫기</button>
@@ -2955,7 +2965,7 @@ function openDetailModal(id){
       });
     };
   }
-  if(isAdmin() || it.regName === currentUser.name){
+  if(canEditItem(it)){
     document.getElementById("dt-edit").onclick = () => { close(); openEditModal(it.id); };
   }
 }
@@ -2993,6 +3003,19 @@ function openEditModal(id){
           <div class="field"><label>변경 전</label><textarea id="e-before">${esc(it.beforeContent)}</textarea></div>
           <div class="field"><label>변경 후</label><textarea id="e-after">${esc(it.afterContent)}</textarea></div>
         </div>
+        <div class="row">
+          <div class="field"><label>변경 전 첨부</label>
+            <div class="filebox" id="e-box-before">클릭하거나 끌어다 놓아 추가</div>
+            <input type="file" id="e-file-before" accept="${ACCEPTED_TYPES}" multiple style="display:none;">
+            <div class="thumbs" id="e-thumbs-before" style="flex-wrap:wrap;"></div>
+          </div>
+          <div class="field"><label>변경 후 첨부</label>
+            <div class="filebox" id="e-box-after">클릭하거나 끌어다 놓아 추가</div>
+            <input type="file" id="e-file-after" accept="${ACCEPTED_TYPES}" multiple style="display:none;">
+            <div class="thumbs" id="e-thumbs-after" style="flex-wrap:wrap;"></div>
+          </div>
+        </div>
+        <div class="hint" style="margin:-6px 0 12px;">× 를 누르면 목록에서 빠지고, [저장]을 눌러야 반영됩니다. 뺀 파일도 기록 보존을 위해 드라이브에는 남겨둡니다.</div>
         <div class="field"><label class="required">후행담당자</label>
           <div id="e-follow-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
           <select id="e-follow-add"></select>
@@ -3017,6 +3040,42 @@ function openEditModal(id){
       directory.filter(d => follow.indexOf(d.name) === -1).map(d => `<option value="${esc(d.name)}">${esc(d.name)} (${esc(d.dept)})</option>`).join("");
   };
   renderFollow();
+  // ── 첨부 수정: 기존 첨부(드라이브 주소) + 새로 추가한 파일(data URL)을 한 목록으로 관리 ──
+  const att = {
+    before: (it.beforeImages || []).map(f => ({ name: f.name, data: f.data, existing: true })),
+    after:  (it.afterImages  || []).map(f => ({ name: f.name, data: f.data, existing: true }))
+  };
+  const origAtt = { before: att.before.map(f => f.data).join("|"), after: att.after.map(f => f.data).join("|") };
+  const editThumb = (f, i) => {
+    const d = String(f.data || "");
+    const isImg = d.startsWith("data:image") || d.includes("googleusercontent.com") || d.includes("drive.google.com/thumbnail") || f.isImage === true;
+    if(isImg) return `<div class="thumb">${driveImgTag(d)}<div class="rm" data-i="${i}" title="빼기">×</div></div>`;
+    let nm = f.name || "파일";
+    const hi = d.indexOf("#");
+    if(f.existing && hi !== -1){ try{ nm = decodeURIComponent(d.slice(hi + 1)); }catch(e){} }
+    return `<div class="thumb file-thumb" title="${esc(nm)}"><span class="file-icon">${getFileIcon(nm)}</span><span class="file-name">${esc(nm.length > 8 ? nm.slice(0,6) + ".." : nm)}</span><div class="rm" data-i="${i}" title="빼기">×</div></div>`;
+  };
+  const renderAtt = (key) => {
+    const el = document.getElementById("e-thumbs-" + key);
+    el.innerHTML = att[key].map(editThumb).join("") || `<span class="hint" style="margin:0;">첨부 없음</span>`;
+    el.querySelectorAll(".rm").forEach(b => b.onclick = (e) => { e.stopPropagation(); att[key].splice(Number(b.dataset.i), 1); renderAtt(key); });
+    bindLightbox(el);
+  };
+  ["before","after"].forEach(key => {
+    const box = document.getElementById("e-box-" + key), input = document.getElementById("e-file-" + key);
+    const add = async (files) => {
+      for(const f of Array.from(files)){
+        try{ att[key].push(await processFile(f)); }catch(err){ showToast(err.message || ("파일 처리 실패: " + f.name), 6000); }
+      }
+      renderAtt(key);
+    };
+    box.onclick = () => input.click();
+    input.onchange = async (e) => { await add(e.target.files); e.target.value = ""; };
+    box.addEventListener("dragover", (e) => { e.preventDefault(); box.style.borderColor = "var(--accent)"; });
+    box.addEventListener("dragleave", () => { box.style.borderColor = ""; });
+    box.addEventListener("drop", async (e) => { e.preventDefault(); box.style.borderColor = ""; if(e.dataTransfer.files.length) await add(e.dataTransfer.files); });
+    renderAtt(key);
+  });
   document.getElementById("e-follow-add").onchange = (e) => { if(e.target.value){ follow.push(e.target.value); renderFollow(); } };
   document.getElementById("ed-cancel").onclick = close;
   document.getElementById("ed-overlay").onclick = (e) => { if(e.target.id==="ed-overlay" && overlayPressStartedOn(e.target)) close(); };
@@ -3031,7 +3090,7 @@ function openEditModal(id){
     if(it.status === "점검완료" && dInsp && dChg && dChg > dInsp){ showToast("변경일자는 점검일자(" + fmtDate(it.inspDate) + ")보다 늦을 수 없습니다."); return; }
     const followChanged = follow.slice().sort().join(",") !== origFollow.slice().sort().join(",");
     confirmPopup("수정 저장", "변경 내용을 저장하시겠습니까?", async () => {
-      showLoading("수정 사항을 저장하고 있습니다...");
+      showLoading("수정 사항을 저장하고 있습니다... (첨부가 있으면 시간이 걸릴 수 있습니다)");
       const payload = {
         id: it.id,
         regDate: regDate,
@@ -3046,6 +3105,12 @@ function openEditModal(id){
         payload.regDept = document.getElementById("e-regdept").value;
         payload.regName = document.getElementById("e-regname").value;
       }
+      // 첨부는 바뀐 경우에만 보낸다 (기존 파일은 주소 그대로, 새 파일은 data URL → 서버가 드라이브에 올림)
+      ["before","after"].forEach(key => {
+        if(att[key].map(f => f.data).join("|") !== origAtt[key]){
+          payload[key + "Images"] = att[key].map(f => ({ name: f.name, data: f.data }));
+        }
+      });
       // 담당자를 실제로 바꿨을 때만 보낸다 (안 바꿨는데 보내면 서버가 담당자·메일을 다시 처리함)
       if(followChanged) payload.followName = follow.join(",");
       const json = await submitEdit(payload);
