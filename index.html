@@ -112,6 +112,7 @@
   .st-ng{background:var(--danger-light);color:var(--danger);}
   .st-ng-open{background:var(--danger);color:#fff;}
   .st-delay{background:#8A3B1E;color:#fff;}
+  .st-plan{background:#EEF1F5;color:#5B6472;border:1px solid #D5DAE1;}
   tr.row-delay > td{background:var(--warn-light);}
   tr.row-ngopen > td{background:var(--danger-light);}
   tr.row-delay:hover > td, tr.row-ngopen:hover > td{filter:brightness(0.97);}
@@ -860,12 +861,16 @@ function hideLoading(){
 function esc(s){
   return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function imgSrc(dataOrUrl){
-  if(!dataOrUrl) return "";
-  const s = String(dataOrUrl);
-  if(s.startsWith("data:")) return s;
-  return s;
+/* 첨부 주소 안전 검사: 이미지 data URL과 구글 드라이브 주소만 화면에 쓴다.
+   (저장된 값에 따옴표나 스크립트가 섞여 들어와도 화면에서 실행되지 않게) */
+function safeAttachUrl(u){
+  const s = String(u || "");
+  if(/^data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+\/=\s]*$/i.test(s)) return s;
+  if(/^https:\/\/(drive\.google\.com|docs\.google\.com|lh3\.googleusercontent\.com)\/\S*$/.test(s)) return s;   // 화면에 넣을 때는 항상 esc() 처리
+  return "";
 }
+function safeFileId(id){ return /^[\w-]+$/.test(String(id || "")) ? String(id) : ""; }
+function imgSrc(dataOrUrl){ return esc(safeAttachUrl(dataOrUrl)); }
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 const ACCEPTED_TYPES = "image/*,.pdf,.ppt,.pptx,.xls,.xlsx,.doc,.docx";
 const FILE_ICONS = { pdf:"📄", ppt:"📊", pptx:"📊", xls:"📗", xlsx:"📗", doc:"📝", docx:"📝" };
@@ -964,6 +969,8 @@ async function processFile(file){
 /* Drive 이미지 로딩 실패 시: 대체 URL로 순차 재시도 → 그래도 실패하면 안내 문구로 교체
  * (일부 네트워크/브라우저 환경, 특히 모바일에서 특정 서빙 방식이 불안정한 경우 대응) */
 function handleDriveImgError(imgEl, fileId){
+  fileId = safeFileId(fileId);
+  if(!fileId) return;
   if(!imgEl.dataset.altTried){
     imgEl.dataset.altTried = "1";
     imgEl.src = "https://drive.google.com/uc?export=view&id=" + fileId;
@@ -992,7 +999,7 @@ function extractDriveFileId(url){
   return "";
 }
 function driveImgTag(url, extraStyle){
-  const fileId = extractDriveFileId(url);
+  const fileId = safeFileId(extractDriveFileId(url));
   const onerr = fileId ? ` onerror="handleDriveImgError(this,'${fileId}')"` : "";
   return `<img src="${imgSrc(url)}"${extraStyle ? ` style="${extraStyle}"` : ""}${onerr}>`;
 }
@@ -1009,7 +1016,8 @@ function renderFileThumb(item, index){
 }
 
 function renderFileDisplay(item){
-  const src = item.data || "";
+  const src = safeAttachUrl(item.data);
+  if(!src) return `<span style="font-size:12px;color:var(--text-muted);">첨부 주소 오류</span>`;
   // 이미지 파일 (data:image 또는 Drive 썸네일 URL)
   if(item.isImage !== false && (src.startsWith("data:image") || src.includes("drive.google.com/thumbnail") || src.includes("googleusercontent.com"))){
     return `<div class="thumb">${driveImgTag(src)}</div>`;
@@ -1019,9 +1027,9 @@ function renderFileDisplay(item){
   const fileName = hashIdx !== -1 ? decodeURIComponent(src.substring(hashIdx + 1)) : (item.name || "파일");
   if(src.includes("drive.google.com")){
     const m = src.match(/[?&]id=([^&]+)/);
-    const fileId = m ? m[1] : "";
-    const viewUrl = fileId ? "https://drive.google.com/file/d/" + fileId + "/view" : src;
-    const dlUrl = fileId ? "https://drive.google.com/uc?id=" + fileId + "&export=download" : src;
+    const fileId = safeFileId(m ? m[1] : "");
+    const viewUrl = esc(fileId ? "https://drive.google.com/file/d/" + fileId + "/view" : src);
+    const dlUrl = esc(fileId ? "https://drive.google.com/uc?id=" + fileId + "&export=download" : src);
     return `<div style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin:4px;">
       <span style="font-size:24px;">${getFileIcon(fileName)}</span>
       <div style="display:flex;flex-direction:column;gap:2px;">
@@ -1119,14 +1127,15 @@ function manualSections(){
         <thead><tr><th>배지</th><th>의미</th><th>다음에 할 일</th></tr></thead>
         <tbody>
           <tr><td><b>점검대기</b></td><td>등록은 되었으나 아직 점검 결과가 입력되지 않은 상태</td><td>후행담당자가 점검 입력</td></tr>
-          <tr><td><b>지연 N일</b></td><td>등록 후 2일이 지나도록 점검 결과가 없는 상태. 목록에서 주황색 줄로 표시</td><td>후행담당자가 바로 점검 입력</td></tr>
+          <tr><td><b>변경예정 D-N</b></td><td>변경일이 아직 오지 않은 건(미리 등록). 변경일 이후에 점검</td><td>변경일까지 대기</td></tr>
+          <tr><td><b>지연 N일</b></td><td>변경일(늦게 등록한 건은 등록일)부터 2일이 지나도록 점검 결과가 없는 상태. 목록에서 주황색 줄로 표시</td><td>후행담당자가 바로 점검 입력</td></tr>
           <tr><td><b>점검완료</b></td><td>점검 결과가 양호(또는 기타)로 입력되어 마무리된 상태</td><td>없음 (종결)</td></tr>
           <tr><td><b>NG 대책미입력</b></td><td>점검 결과가 NG인데 재발방지대책이 아직 없는 상태</td><td>후행담당자 또는 관리자가 대책 입력</td></tr>
           <tr><td><b>NG 대책완료</b></td><td>NG였으나 재발방지대책까지 입력이 끝난 상태</td><td>없음 (종결)</td></tr>
         </tbody>
       </table></div>
       <div class="mn-warn"><b>NG 대책미입력</b>(빨간 줄)과 <b>지연</b>(주황 줄)은 가장 먼저 처리해야 하는 상태입니다. 고객사 심사나 내부 감사에서 미조치 건으로 지적될 수 있습니다.</div>
-      <div class="mn-tip"><b>지연 기준은 리마인더 메일과 같습니다.</b> 등록 후 2일이 지나면 후행담당자에게 메일이 가고, 화면에도 같은 시점부터 「지연」으로 표시됩니다. 변경일이 아니라 <b>등록한 날</b> 기준이므로, 지난 변동점을 뒤늦게 등록해도 바로 지연으로 뜨지 않습니다.</div>
+      <div class="mn-tip"><b>지연 기준은 리마인더 메일과 같습니다.</b> <b>변경일</b>부터 2일이 지나면 후행담당자에게 메일이 가고, 화면에도 같은 시점부터 「지연」으로 표시됩니다.<br>· 미리 등록한 건(변경일이 미래)은 변경일 전까지 「변경예정」으로 표시되고 지연이 되지 않습니다.<br>· 지난 변동점을 뒤늦게 등록한 건은 <b>등록한 날</b>부터 셉니다. 그래서 등록하자마자 지연으로 뜨지 않습니다.</div>
     </div>`});
 
   secs.push({ id:"register", ix:"3", title:"변동점 등록 방법",
@@ -1699,7 +1708,7 @@ function openLightbox(src){
   const lb = document.getElementById("lightbox-root");
   lb.innerHTML = `
     <div class="modal-overlay" id="lb-overlay" style="background:rgba(10,12,18,.86);cursor:zoom-out;z-index:3000;">
-      <img src="${src}" style="max-width:92vw;max-height:88vh;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5);">
+      <img src="${esc(safeAttachUrl(src))}" style="max-width:92vw;max-height:88vh;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5);">
     </div>`;
   document.getElementById("lb-overlay").onclick = (e) => { e.stopPropagation(); lb.innerHTML = ""; };
 }
@@ -2097,7 +2106,7 @@ function renderRegisterTab(){
     <div style="display:flex;align-items:center;justify-content:space-between;">
       <div>
         <strong style="color:var(--accent);">내가 점검할 변동점 ${myPending.length}건</strong>
-        <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">${myPending.slice(0,3).map(it => esc(it.id) + " (" + esc(it.content).slice(0,15) + ")").join(" · ")}${myPending.length > 3 ? " ..." : ""}</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">${myPending.slice(0,3).map(it => esc(shortId(it.id)) + " (" + esc(String(it.content || "").slice(0,15)) + ")").join(" · ")}${myPending.length > 3 ? " ..." : ""}</div>
       </div>
       <span style="color:var(--accent);font-size:13px;white-space:nowrap;">점검하러 가기 →</span>
     </div>
@@ -2312,24 +2321,45 @@ function canProcessInspection(it){
  *  점검대기(주황) / 점검완료(초록) / NG 대책완료(연빨강) / NG 대책미입력(진빨강) */
 /* ---------- 지연(미점검 경과) 판정 ----------
  * 서버의 리마인더 메일(sendReminderEmails)과 '완전히 같은 기준'을 쓴다.
- *   - 기준 날짜: 변경일이 아니라 등록 시각(createdAt)
- *   - 기준 일수: 설정의 reminderDays (서버 REMINDER_DAYS와 같은 값)
- *   - 판정식  : 경과일 >= 기준일수  (서버: diffDays < threshold 이면 미발송)
- * 변경일을 기준으로 삼으면, 과거에 발생한 변동점을 뒤늦게 등록한 건이
- * 등록하자마자 지연으로 표시되어 버린다. 그래서 반드시 등록 시각을 쓴다.
+ *   - 기준일(점검 가능일) = 등록한 날과 변경일 중 '늦은 날'
+ *       · 미리 등록한 건(변경일이 미래): 변경일부터 센다 → 변경 전에는 지연이 될 수 없음
+ *         (점검일자는 변경일자보다 빠를 수 없으므로, 변경일 전에는 점검 자체가 불가능)
+ *       · 늦게 등록한 건(변경일이 과거): 등록한 날부터 센다 → 등록하자마자 지연으로 뜨지 않음
+ *   - 경과일 = 오늘 날짜 - 기준일 (달력 날짜 기준)
+ *   - 판정식  : 경과일 >= 기준 일수(설정 reminderDays, 서버 REMINDER_DAYS와 같은 값)
  */
 function delayThresholdDays(){
   const v = parseInt(master && master.reminderDays, 10);
   return (isNaN(v) || v < 1) ? DEFAULT_MASTER.reminderDays : v;
 }
-function daysSinceRegistered(it){
-  const t = Number(it.createdAt);
-  if(!t || isNaN(t)) return null;
-  return Math.floor((Date.now() - t) / 86400000);
+function ymdToDate(s){
+  const m = String(s || "").match(/(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/);
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+}
+function dayStart(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+/* '2026.12.7', '2026-12-07' 등 어떤 형식이든 'YYYY-MM-DD'로 (비교·필터용). 인식 못 하면 원문 */
+function normYmd(s){
+  const d = ymdToDate(s);
+  if(!d) return String(s || "");
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function inspBaseDate(it){
+  const c = Number(it.createdAt);
+  const reg = (c && !isNaN(c)) ? dayStart(new Date(c)) : null;
+  const chg = ymdToDate(it.regDate);
+  if(!reg) return chg;
+  if(!chg) return reg;
+  return chg > reg ? chg : reg;
+}
+/* 기준일부터 오늘까지 지난 날수. 변경일이 아직 안 왔으면 음수(예: -3 = 3일 뒤 변경 예정) */
+function daysWaiting(it){
+  const b = inspBaseDate(it);
+  if(!b) return null;
+  return Math.round((dayStart(new Date()) - b) / 86400000);
 }
 function isDelayed(it){
   if(it.status !== "등록") return false;
-  const d = daysSinceRegistered(it);
+  const d = daysWaiting(it);
   return d !== null && d >= delayThresholdDays();
 }
 function isNgOpen(it){ return it.inspResult === "NG" && !it.ngAction; }
@@ -2408,9 +2438,12 @@ function rowStateClass(it){
 
 function statusBadge(it){
   if(it.status === "등록"){
+    const d = daysWaiting(it);
     if(isDelayed(it)){
-      const d = daysSinceRegistered(it);
-      return `<span class="status-pill st-delay" title="등록 후 ${d}일 경과 (기준 ${delayThresholdDays()}일)">지연 ${d}일</span>`;
+      return `<span class="status-pill st-delay" title="변경일(늦게 등록한 건은 등록일)부터 ${d}일 경과 · 기준 ${delayThresholdDays()}일">지연 ${d}일</span>`;
+    }
+    if(d !== null && d < 0){
+      return `<span class="status-pill st-plan" title="변경 예정일 ${esc(fmtDate(it.regDate))} — 변경일 이후에 점검합니다">변경예정 D-${-d}</span>`;
     }
     return `<span class="status-pill st-등록">점검대기</span>`;
   }
@@ -2545,9 +2578,10 @@ function openInspectModal(id){
           <dt>변경 전</dt><dd>${esc(it.beforeContent)}</dd>
           <dt>변경 후</dt><dd>${esc(it.afterContent)}</dd>
         </dl>
-        <div class="thumbs">
-          ${it.beforeImages.concat(it.afterImages).map(img=>`<div class="thumb"><img src="${imgSrc(img.data)}"></div>`).join("")}
+        <div class="thumbs" style="flex-wrap:wrap;">
+          ${it.beforeImages.concat(it.afterImages).map(img => renderFileDisplay(img)).join("")}
         </div>
+        ${(daysWaiting(it) !== null && daysWaiting(it) < 0) ? `<div class="hint" style="margin:6px 0 0;color:var(--warn);">변경 예정일이 ${esc(fmtDate(it.regDate))}입니다. 점검일자는 변경일자 이후로만 입력할 수 있습니다.</div>` : ""}
 
         <div class="section-title">점검 입력</div>
         <div class="row">
@@ -2646,7 +2680,9 @@ function openInspectModal(id){
     const lotNo = val("i-lotno");
     if(!date || !result || !firstInspResult || (result==="기타" && !etc)){ showToast("필수 항목(*)을 입력해주세요. (초품검사결과 포함)"); return; }
     if(result==="NG" && !ngAction){ showToast("NG 선택 시 재발방지 대책/코멘트를 입력해주세요."); return; }
-    if(it.regDate && new Date(date) < new Date(it.regDate)){ showToast("점검일자는 변경일자(" + it.regDate + ")보다 빠를 수 없습니다."); return; }
+    const dInsp = ymdToDate(date), dChg = ymdToDate(it.regDate);
+    if(dInsp && dChg && dInsp < dChg){ showToast("점검일자는 변경일자(" + fmtDate(it.regDate) + ")보다 빠를 수 없습니다."); return; }
+    if(dInsp && dInsp > dayStart(new Date())){ showToast("점검일자는 오늘 이후 날짜로 입력할 수 없습니다."); return; }
     // NG인데 점검 근거(사진·성적서)가 없으면 저장 전에 한 번 알린다. 막지는 않는다.
     // 별도 창을 하나 더 띄우면 확인을 두 번 하게 되므로, 기존 저장 확인창의 문구만 바꾼다.
     const noEvidence = (result === "NG" && inspImages.length === 0);
@@ -2676,14 +2712,23 @@ function openInspectModal(id){
         showToast(lastApiError || "저장에 실패했습니다. 다시 시도해주세요.");
         return;
       }
+      let ngSaveFailed = false;
       if(result === "NG" && ngAction){
-        await apiPost({ action: "updateNgAction", item: { id: it.id, ngAction: ngAction } });
+        const ngJson = await apiPost({ action: "updateNgAction", item: { id: it.id, ngAction: ngAction } });
+        if(!ngJson) ngSaveFailed = true;
       }
       await loadItems();
       hideLoading();
       close();
-      showToast("점검 결과가 저장되었습니다.");
       render();
+      if(ngSaveFailed){
+        // 점검 결과는 저장됐지만 대책만 실패한 경우: 입력한 대책이 조용히 사라지지 않게 알리고 다시 입력할 수 있게 한다
+        confirmPopup("재발방지 대책 저장 실패",
+          "점검 결과는 저장되었지만 NG 재발방지 대책은 저장되지 않았습니다.\n(" + (lastApiError || "서버 응답 없음") + ")\n\n입력하신 내용:\n" + ngAction + "\n\n[상세 보기]에서 「재발방지 대책」으로 다시 입력해주세요.",
+          () => openDetailModal(it.id), { okLabel: "상세 보기", cancelLabel: "닫기", wide: true });
+      }else{
+        showToast("점검 결과가 저장되었습니다.");
+      }
     }, cfOpts);
   };
 }
@@ -2758,7 +2803,7 @@ function statusTableHtml(list){
             <td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.customer)}</td>
             <td style="white-space:nowrap;">${esc(it.m4)}</td>
             <td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(it.content)}">${esc(it.content)}</td>
-            <td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.regName)}</td>
+            <td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(it.regDept)} / ${esc(it.regName)}">${esc(it.regName)}</td>
             <td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(it.followDept)} / ${esc(it.followName)}">${esc(it.followName)}</td>
             <td style="white-space:nowrap;">${statusBadge(it)}</td>
             <td style="white-space:nowrap;"><button class="btn btn-sm" data-dl="${esc(it.id)}" title="다운로드">다운로드</button></td>
@@ -2778,8 +2823,8 @@ function applyStatusFilter(){
   let list = items.filter(it => {
     if(st && it.status !== st) return false;
     if(cu && it.customer !== cu) return false;
-    if(insp && it.followName !== insp) return false;
-    const d = String(it.regDate || "").slice(0,10);
+    if(insp && followNames(it).indexOf(insp) === -1) return false;   // 복수 담당 건도 포함
+    const d = normYmd(it.regDate);
     if(from && d < from) return false;
     if(to && d > to) return false;
     if(q){
@@ -2791,9 +2836,12 @@ function applyStatusFilter(){
 
   const key = statusSort.key, dir = statusSort.dir === "asc" ? 1 : -1;
   list.sort((a,b) => {
-    const av = String(a[key] == null ? "" : a[key]);
-    const bv = String(b[key] == null ? "" : b[key]);
-    return av.localeCompare(bv, "ko") * dir;
+    const av = String(a[key] == null ? "" : (key === "regDate" ? normYmd(a[key]) : a[key]));
+    const bv = String(b[key] == null ? "" : (key === "regDate" ? normYmd(b[key]) : b[key]));
+    // numeric:true → 문서번호 …-2 가 …-10 보다 앞에 오도록 숫자 크기로 비교
+    const c = av.localeCompare(bv, "ko", { numeric: true });
+    if(c !== 0) return c * dir;
+    return ((Number(a.createdAt) || 0) - (Number(b.createdAt) || 0)) * dir;   // 같은 값이면 등록 순서로
   });
 
   document.getElementById("s-count").textContent = `총 ${list.length}건`;
@@ -2879,7 +2927,7 @@ function openDetailModal(id){
         ` : ""}
         <div class="modal-actions">
           ${isAdmin() ? `<button class="btn btn-danger" id="dt-delete">삭제</button>` : ""}${(isAdmin() || it.regName === currentUser.name) ? `<button class="btn" id="dt-edit">수정</button>` : ""}
-          ${it.status === "점검완료" && it.inspResult === "NG" ? `<button class="btn btn-accent" id="dt-ng">재발방지 대책</button>` : ""}
+          ${it.status === "점검완료" && it.inspResult === "NG" && canProcessInspection(it) ? `<button class="btn btn-accent" id="dt-ng">재발방지 대책</button>` : ""}
           <button class="btn" id="dt-dl">다운로드</button>
           <button class="btn btn-primary" id="dt-close">닫기</button>
         </div>
@@ -2890,7 +2938,7 @@ function openDetailModal(id){
   document.getElementById("dt-overlay").onclick = (e) => { if(e.target.id==="dt-overlay" && overlayPressStartedOn(e.target)) close(); };
   bindLightbox(root);
   document.getElementById("dt-dl").onclick = () => downloadOne(it.id);
-  if(it.status === "점검완료" && it.inspResult === "NG"){
+  if(document.getElementById("dt-ng")){
     document.getElementById("dt-ng").onclick = () => { close(); openNgModal(it.id); };
   }
   if(isAdmin()){
@@ -2916,6 +2964,11 @@ function openDetailModal(id){
 function openEditModal(id){
   const it = items.find(x => x.id === id);
   if(!it) return;
+  const admin = isAdmin();
+  const origFollow = followNames(it);
+  let follow = origFollow.slice();   // 기존 담당자(복수 포함)를 그대로 유지한 채 시작
+  const lineOpts = Array.from(new Set((master.lines || []).concat(it.line ? [it.line] : [])));
+  const m4Opts = Array.from(new Set((master.m4 || []).concat(it.m4 ? [it.m4] : [])));
   const root = document.getElementById("modal-root");
   root.innerHTML = `
     <div class="modal-overlay" id="ed-overlay">
@@ -2923,25 +2976,27 @@ function openEditModal(id){
         <h3>변동점 수정</h3>
         <span class="docnum-badge">${esc(it.id)}</span>
         <div class="row" style="margin-top:14px;">
-          <div class="field"><label>변경일자</label><input type="text" id="e-date" class="date-input-trigger" readonly value="${esc(it.regDate)}"></div>
-          <div class="field"><label>고객사</label><select id="e-customer">${CUSTOMERS.map(c=>`<option ${c===it.customer?'selected':''}>${esc(c)}</option>`).join("")}</select></div>
+          <div class="field"><label class="required">변경일자</label><input type="text" id="e-date" class="date-input-trigger" readonly value="${esc(normYmd(it.regDate))}"></div>
+          <div class="field"><label>고객사</label><select id="e-customer">${CUSTOMERS.concat(CUSTOMERS.indexOf(it.customer) === -1 && it.customer ? [it.customer] : []).map(c=>`<option ${c===it.customer?'selected':''}>${esc(c)}</option>`).join("")}</select></div>
         </div>
         <div class="row">
-          <div class="field"><label>등록 부서</label><input type="text" id="e-regdept" value="${esc(it.regDept)}"></div>
-          <div class="field"><label>등록자 성명</label><input type="text" id="e-regname" value="${esc(it.regName)}"></div>
+          <div class="field"><label class="required">차종/설비/라인</label><select id="e-line">${lineOpts.map(v=>`<option ${v===it.line?'selected':''}>${esc(v)}</option>`).join("")}</select></div>
+          <div class="field"><label class="required">4M 구분</label><select id="e-m4">${m4Opts.map(v=>`<option ${v===it.m4?'selected':''}>${esc(v)}</option>`).join("")}</select></div>
         </div>
-        <div class="field"><label>변동점 내용</label><textarea id="e-content">${esc(it.content)}</textarea></div>
+        <div class="row">
+          <div class="field"><label>등록 부서</label><input type="text" id="e-regdept" value="${esc(it.regDept)}" ${admin ? "" : "disabled"}></div>
+          <div class="field"><label>등록자 성명</label><input type="text" id="e-regname" value="${esc(it.regName)}" ${admin ? "" : "disabled"}></div>
+        </div>
+        ${admin ? "" : `<div class="hint" style="margin:-6px 0 10px;">등록자 정보는 관리자만 바꿀 수 있습니다.</div>`}
+        <div class="field"><label class="required">변동점 내용</label><textarea id="e-content">${esc(it.content)}</textarea></div>
         <div class="row">
           <div class="field"><label>변경 전</label><textarea id="e-before">${esc(it.beforeContent)}</textarea></div>
           <div class="field"><label>변경 후</label><textarea id="e-after">${esc(it.afterContent)}</textarea></div>
         </div>
-        <div class="row">
-          <div class="field"><label>후행담당자</label>
-            <select id="e-followname">
-              <option value="">선택하세요</option>
-              ${directory.map(d => `<option value="${esc(d.name)}" ${d.name===it.followName?"selected":""}>${esc(d.name)} (${esc(d.dept)})</option>`).join("")}
-            </select>
-          </div>
+        <div class="field"><label class="required">후행담당자</label>
+          <div id="e-follow-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
+          <select id="e-follow-add"></select>
+          <div class="hint">담당자를 바꾸지 않으면 메일이 다시 나가지 않습니다. 새로 추가된 담당자에게만 점검 요청 메일이 갑니다.</div>
         </div>
         <div class="modal-actions">
           <button class="btn" id="ed-cancel">취소</button>
@@ -2950,23 +3005,49 @@ function openEditModal(id){
       </div>
     </div>`;
   const close = () => { root.innerHTML = ""; };
+  const renderFollow = () => {
+    document.getElementById("e-follow-chips").innerHTML = follow.length
+      ? follow.map((n,i) => {
+          const d = directory.find(x => x.name === n);
+          return `<span class="status-pill" style="background:var(--primary-light);color:var(--primary);font-weight:600;">${esc(n)}${d ? ` <span style="font-weight:400;">(${esc(d.dept)})</span>` : ""} <button type="button" data-rm="${i}" style="border:none;background:none;cursor:pointer;color:var(--primary);font-weight:700;padding:0 0 0 4px;" aria-label="${esc(n)} 빼기">×</button></span>`;
+        }).join("")
+      : `<span class="hint" style="margin:0;color:var(--danger,#B42318);">담당자가 없습니다. 아래에서 한 명 이상 추가하세요.</span>`;
+    document.querySelectorAll("#e-follow-chips [data-rm]").forEach(b => b.onclick = () => { follow.splice(Number(b.dataset.rm), 1); renderFollow(); });
+    document.getElementById("e-follow-add").innerHTML = `<option value="">+ 담당자 추가</option>` +
+      directory.filter(d => follow.indexOf(d.name) === -1).map(d => `<option value="${esc(d.name)}">${esc(d.name)} (${esc(d.dept)})</option>`).join("");
+  };
+  renderFollow();
+  document.getElementById("e-follow-add").onchange = (e) => { if(e.target.value){ follow.push(e.target.value); renderFollow(); } };
   document.getElementById("ed-cancel").onclick = close;
   document.getElementById("ed-overlay").onclick = (e) => { if(e.target.id==="ed-overlay" && overlayPressStartedOn(e.target)) close(); };
   attachDatePicker("e-date");
   document.getElementById("ed-save").onclick = () => {
+    const regDate = document.getElementById("e-date").value.trim();
+    const content = document.getElementById("e-content").value.trim();
+    if(!regDate){ showToast("변경일자를 입력해주세요."); return; }
+    if(!content){ showToast("변동점 내용을 입력해주세요."); return; }
+    if(follow.length === 0){ showToast("후행담당자를 한 명 이상 지정해주세요."); return; }
+    const dInsp = ymdToDate(it.inspDate), dChg = ymdToDate(regDate);
+    if(it.status === "점검완료" && dInsp && dChg && dChg > dInsp){ showToast("변경일자는 점검일자(" + fmtDate(it.inspDate) + ")보다 늦을 수 없습니다."); return; }
+    const followChanged = follow.slice().sort().join(",") !== origFollow.slice().sort().join(",");
     confirmPopup("수정 저장", "변경 내용을 저장하시겠습니까?", async () => {
       showLoading("수정 사항을 저장하고 있습니다...");
       const payload = {
         id: it.id,
-        regDate: document.getElementById("e-date").value,
+        regDate: regDate,
         customer: document.getElementById("e-customer").value,
-        regDept: document.getElementById("e-regdept").value,
-        regName: document.getElementById("e-regname").value,
-        content: document.getElementById("e-content").value,
+        line: document.getElementById("e-line").value,
+        m4: document.getElementById("e-m4").value,
+        content: content,
         beforeContent: document.getElementById("e-before").value,
-        afterContent: document.getElementById("e-after").value,
-        followName: document.getElementById("e-followname").value
+        afterContent: document.getElementById("e-after").value
       };
+      if(admin){
+        payload.regDept = document.getElementById("e-regdept").value;
+        payload.regName = document.getElementById("e-regname").value;
+      }
+      // 담당자를 실제로 바꿨을 때만 보낸다 (안 바꿨는데 보내면 서버가 담당자·메일을 다시 처리함)
+      if(followChanged) payload.followName = follow.join(",");
       const json = await submitEdit(payload);
       if(!json){
         hideLoading();
@@ -3090,8 +3171,8 @@ function downloadExcel(){
   let list = items.filter(it => {
     if(st && it.status !== st) return false;
     if(cu && it.customer !== cu) return false;
-    if(insp && it.followName !== insp) return false;
-    const d = String(it.regDate||"").slice(0,10);
+    if(insp && followNames(it).indexOf(insp) === -1) return false;
+    const d = normYmd(it.regDate);
     if(from && d < from) return false;
     if(to && d > to) return false;
     if(q){ const hay = ((it.id||"")+(it.regName||"")+(it.line||"")+(it.content||"")+(it.followName||"")).toLowerCase(); if(!hay.includes(q)) return false; }
@@ -3171,7 +3252,7 @@ function openDashboardSummary(key, label, usePeriod){
 
 /* 월별 추이 차트 (SVG) — 전체 대비 NG를 누적 막대로 표현 */
 function renderMonthlyChart(months, byMonth){
-  if(months.length === 0) return `<div class="empty">아직 등록된 변동점이 없습니다.</div>`;
+  if(months.length === 0 || months.every(m => !byMonth[m] || byMonth[m].total === 0)) return `<div class="empty">최근 6개월간 등록된 변동점이 없습니다.</div>`;
   const W = 320, H = 180, padL = 30, padR = 10, padT = 18, padB = 26;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const maxV = Math.max(...months.map(m => byMonth[m].total), 1);
@@ -3202,7 +3283,7 @@ function renderMonthlyChart(months, byMonth){
         <rect x="${cx-bw/2}" y="${yTotal}" width="${bw}" height="${hTotal}" rx="2" fill="var(--primary)"/>
         ${d.ng>0 ? `<rect x="${cx-bw/2}" y="${padT+plotH-hNg}" width="${bw}" height="${hNg}" rx="2" fill="var(--danger)"/>` : ""}
         <text x="${cx}" y="${yTotal-5}" text-anchor="middle" font-size="10" fill="var(--text-secondary)" font-weight="700">${d.total}</text>
-        <text x="${cx}" y="${H-9}" text-anchor="middle" font-size="10" fill="var(--text-muted)">${Number(m.slice(5))}월</text>
+        <text x="${cx}" y="${H-9}" text-anchor="middle" font-size="10" fill="var(--text-muted)">${(i === 0 || m.slice(5) === "01") ? m.slice(2,4) + "." : ""}${Number(m.slice(5))}월</text>
       </g>`;
     }).join("")}
   </svg>
@@ -3244,18 +3325,18 @@ function ymdLocal(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padS
 function periodName(key){ const p = DASH_PERIODS.find(x => x[0] === key); return p ? p[1] : "전체"; }
 function periodRange(key){
   const today = new Date(); today.setHours(0,0,0,0);
-  const tomorrow = new Date(today); tomorrow.setDate(tomorrow.getDate() + 1);
   const span = (from, to) => ({ from, to, text: ymdLocal(from) + " ~ " + ymdLocal(new Date(to.getTime() - 86400000)) });
-  if(key === "week"){ const s = new Date(today); s.setDate(s.getDate() - ((s.getDay() + 6) % 7)); return span(s, tomorrow); } // 월요일 시작
-  if(key === "month"){ return span(new Date(today.getFullYear(), today.getMonth(), 1), tomorrow); }
+  // 이번 주·이번 달·최근 3개월은 기간 끝까지 포함 (미리 등록한 이번 달 변경 예정 건도 집계되도록)
+  if(key === "week"){ const s = new Date(today); s.setDate(s.getDate() - ((s.getDay() + 6) % 7)); const e = new Date(s); e.setDate(e.getDate() + 7); return span(s, e); } // 월요일 시작
+  if(key === "month"){ return span(new Date(today.getFullYear(), today.getMonth(), 1), new Date(today.getFullYear(), today.getMonth() + 1, 1)); }
   if(key === "lastmonth"){ return span(new Date(today.getFullYear(), today.getMonth() - 1, 1), new Date(today.getFullYear(), today.getMonth(), 1)); }
-  if(key === "3m"){ return span(new Date(today.getFullYear(), today.getMonth() - 2, 1), tomorrow); } // 이번 달 포함 3개월
+  if(key === "3m"){ return span(new Date(today.getFullYear(), today.getMonth() - 2, 1), new Date(today.getFullYear(), today.getMonth() + 1, 1)); } // 이번 달 포함 3개월
   return { from: null, to: null, text: "전체 기간" };
 }
 function inPeriod(it, range){
   if(!range.from) return true;
-  const d = new Date(String(it.regDate || "").replace(/\./g, "-") + "T00:00:00");
-  return !isNaN(d) && d >= range.from && d < range.to;
+  const d = ymdToDate(it.regDate);
+  return !!d && d >= range.from && d < range.to;
 }
 function setDashPeriod(key){
   dashPeriod = key;
@@ -3263,12 +3344,13 @@ function setDashPeriod(key){
   renderDashboardTab();
 }
 function followNames(it){ return String(it.followName || "").split(",").map(s => s.trim()).filter(Boolean); }
-/* 처리일 = 등록일 → 점검일 (지연 판정과 같은 출발점). 계산 불가하면 null */
+/* 처리일 = 기준일(등록일·변경일 중 늦은 날) → 점검일 (지연 판정과 같은 출발점). 계산 불가하면 null */
 function procDays(it){
-  if(it.status !== "점검완료" || !it.createdAt || !it.inspDate) return null;
-  const c = new Date(Number(it.createdAt)); const cd = new Date(c.getFullYear(), c.getMonth(), c.getDate());
-  const insp = new Date(String(it.inspDate).replace(/\./g, "-") + "T00:00:00");
-  const diff = Math.round((insp - cd) / 86400000);
+  if(it.status !== "점검완료" || !it.inspDate) return null;
+  const base = inspBaseDate(it);
+  const insp = ymdToDate(it.inspDate);
+  if(!base || !insp) return null;
+  const diff = Math.round((insp - base) / 86400000);
   return isNaN(diff) ? null : Math.max(0, diff);
 }
 function avgOf(arr){ return arr.length ? Math.round(arr.reduce((a,b) => a+b, 0) / arr.length * 10) / 10 : null; }
@@ -3337,7 +3419,7 @@ function renderDashboardTab(){
   const myPendingAll = items.filter(it => it.status === "등록" && isMyFollow(it)).length;
   const actions = [];
   if(ngNoActionAll > 0) actions.push(`<button type="button" class="dash-chip c-ng" onclick="openDashboardSummary('ngNoAction','NG 대책 미입력')"><b>${ngNoActionAll}</b>건 NG 대책 미입력</button>`);
-  if(delayedAll > 0)    actions.push(`<button type="button" class="dash-chip c-delay" onclick="openDashboardSummary('delayed','지연')"><b>${delayedAll}</b>건 지연 <span class="dash-chip-sub">등록 후 ${th}일 초과</span></button>`);
+  if(delayedAll > 0)    actions.push(`<button type="button" class="dash-chip c-delay" onclick="openDashboardSummary('delayed','지연')"><b>${delayedAll}</b>건 지연 <span class="dash-chip-sub">변경일 기준 ${th}일 경과</span></button>`);
   if(myPendingAll > 0)  actions.push(`<button type="button" class="dash-chip c-mine" onclick="openDashboardSummary('myPending','내가 점검할 건')"><b>${myPendingAll}</b>건 내가 점검할 건</button>`);
   const actionBar = actions.length > 0
     ? `<div class="dash-action is-alert">
@@ -3367,24 +3449,30 @@ function renderDashboardTab(){
   const strip = [
     ["등록", total, "all", "", pName],
     ["점검 대기", pending, "pending", pending > 0 ? "v-warn" : "", ""],
-    ["지연", delayed, "delayed", delayed > 0 ? "v-delay" : "", `등록 후 ${th}일 초과`],
+    ["지연", delayed, "delayed", delayed > 0 ? "v-delay" : "", `변경일 기준 ${th}일 경과`],
     ["NG 발생", ng, "ng", ng > 0 ? "v-ng" : "", ngNoAction > 0 ? `대책 미입력 ${ngNoAction}` : (ng > 0 ? "대책 모두 입력" : "")],
     ["점검 완료율", (total > 0 ? Math.round(done/total*100) : 0) + "<small>%</small>", "", "", `${done} / ${total}건`],
-    ["평균 처리일", avg === null ? "-" : avg + "<small>일</small>", "", "", "등록 → 점검"],
+    ["평균 처리일", avg === null ? "-" : avg + "<small>일</small>", "", "", "변경일 → 점검"],
   ];
 
   // ── 월별 추이 (기간과 무관하게 최근 6개월 흐름) ──
   const byMonth = {};
   items.forEach(it => {
-    const m = String(it.regDate || "").replace(/\./g, "-").slice(0, 7);
-    if(!m) return;
+    const m = normYmd(it.regDate).slice(0, 7);
+    if(!/^\d{4}-\d{2}$/.test(m)) return;
     if(!byMonth[m]) byMonth[m] = { total:0, done:0, ng:0 };
     byMonth[m].total++;
     if(it.status === "점검완료") byMonth[m].done++;
     if(it.inspResult === "NG") byMonth[m].ng++;
   });
-  const months = Object.keys(byMonth).sort().slice(-6);
+  // 데이터가 있는 달만 고르면 빈 달이 빠지고 미래(미리 등록) 달이 끼어들어 흐름이 왜곡된다 → 이번 달 포함 직전 6개월을 고정
   const now = new Date();
+  const months = [];
+  for(let k = 5; k >= 0; k--){
+    const m = ymdLocal(new Date(now.getFullYear(), now.getMonth() - k, 1)).slice(0, 7);
+    if(!byMonth[m]) byMonth[m] = { total:0, done:0, ng:0 };
+    months.push(m);
+  }
   const thisM = ymdLocal(now).slice(0, 7);
   const lastM = ymdLocal(new Date(now.getFullYear(), now.getMonth() - 1, 1)).slice(0, 7);
   const tm = byMonth[thisM] || { total:0, ng:0 };
@@ -3498,6 +3586,7 @@ function isRegisterFormDirty(){
 
 function render(){
   const content = document.getElementById("content");
+  updateInspectBadge();
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === currentTab));
   if(currentTab === "register"){ content.innerHTML = renderRegisterTab(); bindRegisterTab(); }
   else if(currentTab === "inspect"){ content.innerHTML = renderInspectTab(); bindInspectTab(); }
@@ -3716,8 +3805,7 @@ function openMyPasswordModal(){
 }
 function renderMainTabs(){
   const wrap = document.getElementById("main-tabs");
-  const myPending = items.filter(it => it.status === "등록" && isMyFollow(it)).length;
-  const badge = myPending > 0 ? `<span style="display:inline-block;background:var(--danger);color:#fff;border-radius:10px;font-size:10px;font-weight:700;padding:1px 6px;margin-left:5px;">${myPending}</span>` : "";
+  const badge = `<span id="tab-insp-badge" style="display:none;background:var(--danger);color:#fff;border-radius:10px;font-size:10px;font-weight:700;padding:1px 6px;margin-left:5px;"></span>`;
   let html = `
     <button class="tab-btn active" data-tab="register">등록</button>
     <button class="tab-btn" data-tab="inspect">점검 / 확인${badge}</button>
@@ -3728,6 +3816,15 @@ function renderMainTabs(){
   if(isAdmin()) html += `<button class="tab-btn" data-tab="admin">관리</button>`;
   wrap.innerHTML = html;
   bindTabs();
+  updateInspectBadge();
+}
+/* 점검/확인 탭 옆 숫자 = 내가 점검할 건수. 목록을 불러온 뒤·화면을 그릴 때마다 갱신 */
+function updateInspectBadge(){
+  const el = document.getElementById("tab-insp-badge");
+  if(!el) return;
+  const n = items.filter(it => it.status === "등록" && isMyFollow(it)).length;
+  el.textContent = n;
+  el.style.display = n > 0 ? "inline-block" : "none";
 }
 
 /* ---------- 직원 관리 (관리자 전용) ---------- */
