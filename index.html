@@ -7,9 +7,9 @@
 <style>
   :root{
     --primary:#1D3557; --primary-dark:#122540; --primary-light:#EDF2F9;
-    --accent:#C97A2B; --accent-light:#FBF0E2;
+    --accent:#2F5F98; --accent-light:#EDF2F9;
     --bg:#F3F4F6; --card:#FFFFFF; --border:#DDE1E6; --border-strong:#C4CAD2;
-    --text:#1F2430; --text-secondary:#5B6472; --text-muted:#8A93A1;
+    --text:#1F2430; --text-secondary:#5B6472; --text-muted:#667080;
     --danger:#B23A3A; --danger-light:#FBEAEA;
     --success:#2E6E52; --success-light:#E7F3EC;
     --warn:#B2791E; --warn-light:#FBF1DE;
@@ -111,7 +111,7 @@
   .status-pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:700;white-space:nowrap;}
   .st-ng{background:var(--danger-light);color:var(--danger);}
   .st-ng-open{background:var(--danger);color:#fff;}
-  .st-delay{background:#8A3B1E;color:#fff;}
+  .st-delay{background:#B45309;color:#fff;}
   .st-plan{background:#EEF1F5;color:#5B6472;border:1px solid #D5DAE1;}
   /* v48: 빠른 필터 칩 · 보기 범위 토글 */
   .quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px;}
@@ -139,7 +139,7 @@
   .line-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;}
   .line-bar{height:4px;background:#EEF1F5;border-radius:2px;margin-top:4px;}
   .line-bar span{display:block;height:100%;background:#6F7F96;border-radius:2px;}
-  .line-tbl .v-ng{color:var(--danger);font-weight:700;} .line-tbl .v-delay{color:#8A3B1E;font-weight:700;}
+  .line-tbl .v-ng{color:var(--danger);font-weight:700;} .line-tbl .v-delay{color:#B45309;font-weight:700;}
   @media (max-width:640px){ .line-tbl .hide-mo{display:none;} }
   @media (max-width:640px){ .plan-list li{grid-template-columns:42px 1fr;} .plan-date{grid-column:2;} .plan-main{grid-column:1 / -1;} .plan-who{grid-column:1 / -1;max-width:none;} }
   .draft-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#F3F6FA;border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:13px;}
@@ -163,7 +163,7 @@
   .ps-done .ps-dot{background:#1E6B34;border-color:#1E6B34;}
   .ps-ng .ps-dot{background:var(--danger);border-color:var(--danger);}
   .ps-now .ps-dot{border-color:var(--primary);background:#DCE6F2;}
-  .ps-late .ps-dot{border-color:#8A3B1E;background:#F6E3DA;}
+  .ps-late .ps-dot{border-color:#B45309;background:#F6E3DA;}
   .ps-label{display:block;font-weight:700;color:var(--text);}
   .ps-sub{display:block;color:var(--text-secondary);font-size:11.5px;font-variant-numeric:tabular-nums;min-height:15px;}
   .ps-late .ps-sub,.ps-ng .ps-sub{color:var(--danger);font-weight:600;}
@@ -177,11 +177,11 @@
   .judge-btn.on.j-ok{background:#1E6B34;border-color:#1E6B34;color:#fff;}
   .judge-btn.on.j-ng{background:var(--danger);border-color:var(--danger);color:#fff;}
   .judge-btn.on.j-etc{background:#5B6472;border-color:#5B6472;color:#fff;}
-  .h2-warn{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#fff;background:#8A3B1E;border-radius:999px;padding:1px 9px;vertical-align:2px;}
+  .h2-warn{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#fff;background:#B45309;border-radius:999px;padding:1px 9px;vertical-align:2px;}
   tr.row-delay > td{background:var(--warn-light);}
   tr.row-ngopen > td{background:var(--danger-light);}
   tr.row-delay:hover > td, tr.row-ngopen:hover > td{filter:brightness(0.97);}
-  .mcard.mc-delay{border-left:4px solid #8A3B1E;}
+  .mcard.mc-delay{border-left:4px solid #B45309;}
   .mcard.mc-ngopen{border-left:4px solid var(--danger);}
 
   /* 관리 탭 하위 메뉴 */
@@ -239,13 +239,13 @@
   .dash-chip:hover{background:var(--bg);}
   .dash-chip b{font-size:20px;font-variant-numeric:tabular-nums;}
   .dash-chip.c-ng{border-color:#E7B8B8;} .dash-chip.c-ng b{color:var(--danger);}
-  .dash-chip.c-delay{border-color:#DDBFAF;} .dash-chip.c-delay b{color:#8A3B1E;}
+  .dash-chip.c-delay{border-color:#DDBFAF;} .dash-chip.c-delay b{color:#B45309;}
   .dash-chip.c-mine b{color:var(--primary);}
   .dash-chip-sub{font-size:11.5px;color:var(--text-muted);}
   .dash-strip-sub{font-size:11px;color:var(--text-muted);min-height:14px;}
   .dash-strip-value small{font-size:13px;font-weight:700;margin-left:1px;}
   .dash-strip-value.v-warn{color:var(--warn);}
-  .dash-strip-value.v-delay{color:#8A3B1E;}
+  .dash-strip-value.v-delay{color:#B45309;}
   .dash-strip-value.v-ng{color:var(--danger);}
   .dash-chart-title{margin:0 0 4px;font-size:15px;}
   .dash-chart-sub{font-size:11.5px;color:var(--text-muted);margin-bottom:12px;}
@@ -266,7 +266,7 @@
   .asg-table td.num small{font-size:11px;font-weight:600;margin-left:1px;}
   .asg-dept{font-size:11.5px;color:var(--text-muted);margin-left:8px;}
   .asg-zero{color:#C4CAD2;font-weight:600;}
-  .asg-table .v-warn{color:var(--warn);} .asg-table .v-delay{color:#8A3B1E;} .asg-table .v-ng{color:var(--danger);}
+  .asg-table .v-warn{color:var(--warn);} .asg-table .v-delay{color:#B45309;} .asg-table .v-ng{color:var(--danger);}
   .asg-row{cursor:pointer;}
   .asg-row:hover td{background:var(--bg);}
   .mo-br{display:none;}
@@ -352,7 +352,7 @@
   /* ---------- 로딩 오버레이 ---------- */
   /* ---------- 사용설명서(도움말) ---------- */
   .manual-header-btn{flex-shrink:0;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;}
-  .manual-header-btn:hover{background:#B36A22;border-color:#B36A22;color:#fff;}
+  .manual-header-btn:hover{background:#264E7E;border-color:#264E7E;color:#fff;}
   .manual-modal{max-width:940px;width:100%;max-height:92vh;padding:0;display:flex;flex-direction:column;overflow:hidden;}
   .manual-head{background:var(--primary);color:#fff;padding:16px 20px 12px;flex-shrink:0;}
   .manual-head h3{margin:0 0 3px;color:#fff;font-size:17px;}
@@ -516,6 +516,92 @@
     .mn-card{padding:13px 14px;}
     .mn-table{min-width:340px;font-size:12px;}
   }
+
+  /* ════════ v49: 화면 정리 (상단 축소 · 글씨 확대 · 등록 버튼 고정 · 담당자 검색 · 모바일 필터) ════════ */
+  #app{max-width:1200px;}
+  .header{padding:10px 24px;}
+  .header-row{flex-wrap:nowrap;}
+  .header .header-title-line{display:inline;font-size:19px;}
+  .header .header-title-line.brand-name{margin-right:6px;}
+  .header-logo{height:34px;}
+  .header .btn, .user-chip button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:7px;font-size:13px;font-weight:600;padding:7px 11px;cursor:pointer;font-family:var(--font);}
+  .header .btn:hover, .user-chip button:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.35);}
+  .user-chip .uc-name{font-size:13.5px;}
+  .user-chip .uc-role{font-size:12px;background:rgba(255,255,255,.16);}
+  .tab-btn{font-size:15px;} .tab-btn.active{border-bottom-color:#7FB2E8;}
+  .content{padding:18px 24px 24px;}
+  .card{margin-bottom:14px;}
+  .card h2, .dash-chart-title{font-size:16px;}
+  .btn{font-size:14px;} .btn-sm{font-size:13px;padding:7px 11px;}
+  .field label{font-size:13.5px;} .hint{font-size:13px;} .field .hint{font-size:12.5px;}
+  .reg-who{font-size:13.5px;} .reg-who-hint, .reg-submit-meta{font-size:13px;}
+  input[type=text], input[type=date], input[type=password], select, textarea{font-size:14.5px;}
+  table{font-size:13.5px;} table.tbl-fixed td.c-id{font-size:12.5px;}
+  .status-pill{font-size:12.5px;} .detail-grid{font-size:14px;} .section-title{font-size:13.5px;}
+  .st-등록{background:#E3ECF7;color:#1D3557;}
+  .qchip{font-size:13.5px;padding:7px 13px;} .seg-btn{font-size:14px;}
+  .recent-box, .recent-item, .ri-id{font-size:13px;} .recent-hint, .recent-more{font-size:12.5px;}
+  .mcard-id{font-size:12.5px;color:var(--text-secondary);} .mcard-title{font-size:15.5px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;} .mcard-meta{font-size:13.5px;}
+  .dash-strip-label, .dash-period-text, .dash-dist-label{font-size:13px;} .dash-strip-sub, .dash-chip-sub, .dash-action-note, .dash-ok-sub{font-size:12.5px;} .dash-chart-sub{font-size:13px;line-height:1.5;}
+  .dash-strip-value{font-size:23px;} .dash-strip-value.v-warn, .asg-table .v-warn{color:var(--primary);}
+  .asg-table{font-size:14px;} .asg-table th{font-size:13px;} .asg-table .num{width:112px;} .asg-dept{font-size:13px;} .asg-table td.num small{font-size:12px;}
+  .asg-table .asg-rest{display:none;} .show-rest .asg-rest{display:table-row;} .asg-allrest thead{display:none;} .show-rest .asg-allrest thead{display:table-header-group;}
+  .asg-more{margin-top:10px;color:var(--text-secondary);}
+  .plan-list li, .line-tbl td{font-size:14px;} .plan-list li{grid-template-columns:50px 76px 1fr auto;} .plan-d, .plan-date, .plan-who, .line-tbl th{font-size:13px;}
+  .psteps li, .ps-sub{font-size:12.5px;}
+  html{scroll-padding-bottom:100px;}
+  .toast{pointer-events:none;width:max-content;bottom:96px;font-size:14px;max-width:calc(100vw - 24px);}
+
+  .reg-bar{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--border-strong);border-bottom:none;border-radius:10px 10px 0 0;padding:10px 16px;box-shadow:0 -4px 14px rgba(20,25,35,.1);margin-bottom:-24px;}
+  .reg-bar .reg-progress{flex:1;min-width:0;margin:0;text-align:left;font-size:13.5px;display:flex;gap:12px;align-items:baseline;}
+  .reg-bar .rp-n{white-space:nowrap;} .reg-bar .rp-n b{font-size:16px;}
+  .reg-bar .rp-list{min-width:0;line-height:1.6;}
+  .reg-bar .btn{min-width:150px;min-height:46px;font-size:16px;}
+  .reg-progress .rp-ok{font-size:14px;}
+  #app{padding-bottom:0;} .content{padding-bottom:24px;}
+
+  .fp-picked{display:flex;flex-wrap:wrap;gap:6px;} .fp-picked:not(:empty){margin-bottom:10px;}
+  .pick-chip{font-size:14px;padding:6px 6px 6px 13px;border-radius:18px;margin:0;} .pick-chip button{font-size:18px;padding:2px 8px;}
+  .fp-list{margin-top:8px;border:1px solid var(--border-strong);border-radius:8px;max-height:264px;overflow:auto;background:#fff;scroll-margin-bottom:90px;overscroll-behavior:contain;}
+  .fp-opt{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 12px;border:none;border-bottom:1px solid var(--border);background:#fff;font-size:14.5px;font-family:var(--font);color:var(--text);text-align:left;cursor:pointer;}
+  .fp-opt:last-child{border-bottom:none;} .fp-opt:hover{background:var(--bg);} .fp-opt.on{background:var(--primary-light);}
+  .fp-chk{width:20px;height:20px;flex:none;border:1.5px solid var(--border-strong);border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;} .on .fp-chk{background:var(--primary);border-color:var(--primary);}
+  .fp-dept{margin-left:auto;color:var(--text-secondary);font-size:13px;} .fp-none{padding:16px 12px;color:var(--text-secondary);font-size:14px;}
+
+  .s-top{display:flex;gap:8px;margin-bottom:10px;} .s-top .search{min-width:0;} .s-ftoggle.has{border-color:var(--primary);color:var(--primary);background:var(--primary-light);}
+  .s-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;} .s-filters select{width:auto;min-width:140px;}
+  .s-dates{display:inline-flex;align-items:center;gap:6px;color:var(--text-secondary);font-size:13.5px;} .s-dates input[type=text]{width:128px;}
+  .s-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:14.5px;}
+  .header-title-line, .header .btn, .user-chip button{white-space:nowrap;} .dash-strip-sub{word-break:keep-all;}
+  /* 태블릿·좁은 창: 표가 눌리지 않도록 카드 목록으로 */
+  @media (max-width:1180px){ .desk-only{display:none !important;} .mob-only{display:block;} span.mob-only{display:inline;} }
+  @media (max-width:1000px){ .header-logo{display:none;} }
+  @media (min-width:721px){ #s-ftoggle{display:none;} }
+  @media (max-width:720px){
+    .header .header-title-line{font-size:16px !important;}
+    .header{padding:10px 14px !important;} .header-row{flex-direction:row;align-items:center;}
+    .header-text-block{flex:1 1 auto;width:auto;} .header-actions{width:auto;flex-wrap:nowrap;gap:6px;}
+    .user-chip .uc-role{display:none;} .header .btn, #btn-umenu{min-height:40px;padding:6px 10px;align-items:center;white-space:nowrap;}
+    .header .brand-name{display:none !important;}
+    .tab-btn{font-size:14.5px;padding:13px 11px;}
+    .content{padding:12px 12px 20px;}
+    .card h2{font-size:15.5px;}
+    table{font-size:13px;} .detail-grid{font-size:14px;}
+    .btn{min-height:42px;} .qchip{min-height:40px;}
+    input[type=text], input[type=date], input[type=password], select, textarea{font-size:16px;}
+    .reg-bar{margin:0 -12px -20px;border-radius:0;border-left:none;border-right:none;padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:10px;}
+    .reg-bar .reg-progress{flex-direction:column;gap:0;font-size:13px;}
+    .reg-bar .rp-list{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .reg-bar .rp-go{padding:4px 0;} .reg-bar .btn{min-width:112px;}
+    span.mob-only{display:inline;} button.mob-only{display:inline-flex;align-items:center;justify-content:center;gap:4px;}
+    .filebox{padding:14px;font-size:15px;font-weight:600;}
+    .s-filters{display:none;} .s-filters.open{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:8px;padding:10px;}
+    .s-filters select{min-width:0;width:100%;} .s-filters #s-inspector, .s-dates{grid-column:1 / -1;} .s-dates input[type=text]{flex:1;width:auto;min-width:0;} .s-filters #s-reset{grid-column:1 / -1;}
+    .quick-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 8px;padding:0 14px;} .quick-chips::-webkit-scrollbar{display:none;} .qchip{flex:none;}
+    #s-refresh{margin-left:auto;}
+    .seg-btn{min-height:40px;padding:7px 4px;font-size:13px;} .asg-table .num{width:auto;}
+    .plan-list li{grid-template-columns:50px 1fr;}
+  }
 </style>
 </head>
 <body>
@@ -615,7 +701,6 @@
     <div class="header-row">
       <div class="header-text-block">
         <p class="header-titles"><span class="header-title-line brand-name">서연오토비전</span><span class="header-title-line sys-name">변동점 관리 시스템</span></p>
-        <p>4M 변동점 등록 · 점검/확인 · 이력 현황</p>
       </div>
       <div class="header-actions">
       <img class="header-logo" src="data:image/png;base64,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" alt="서연오토비전 로고">
@@ -658,6 +743,7 @@ let master = null;
 let items = [];
 let directory = [];
 let currentTab = "register";
+let homeTab = "register";   // 로그인 후 처음 열리는 화면 (뒤로가기의 맨 밑바닥)
 let regImages = { before: [], after: [] };
 let inspTargetId = null;
 let inspImages = [];
@@ -865,7 +951,7 @@ async function refreshIfStale(force){
   window.scrollTo(0, y);
 }
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") refreshIfStale(false); });
-/* 신규 등록: 서버가 문서번호를 원자적으로 채번하여 반환, 후행담당자 이메일로 자동 발송 */
+/* 신규 등록: 서버가 문서번호를 원자적으로 채번하여 반환, 점검담당자 이메일로 자동 발송 */
 async function registerNewItem(item){
   item.appUrl = window.location.href.startsWith("http") ? window.location.href : "";
   return await apiPost({ action: "register", item: item });
@@ -1194,35 +1280,35 @@ function manualSections(){
       <div class="mn-flow">
         <div class="mn-step"><div class="mn-step-t">① 변동점 발생</div><div class="mn-step-d">4M(사람·설비·재료·방법)에 변경이 생김</div></div>
         <div class="mn-arrow">▶</div>
-        <div class="mn-step"><div class="mn-step-t">② 등록</div><div class="mn-step-d">발생 부서가 등록 · 후행담당자 지정</div></div>
+        <div class="mn-step"><div class="mn-step-t">② 등록</div><div class="mn-step-d">발생 부서가 등록 · 점검담당자 지정</div></div>
         <div class="mn-arrow">▶</div>
-        <div class="mn-step"><div class="mn-step-t">③ 메일 통보</div><div class="mn-step-d">후행담당자에게 접속 링크 자동 발송</div></div>
+        <div class="mn-step"><div class="mn-step-t">③ 메일 통보</div><div class="mn-step-d">점검담당자에게 접속 링크 자동 발송</div></div>
         <div class="mn-arrow">▶</div>
-        <div class="mn-step"><div class="mn-step-t">④ 점검 · 확인</div><div class="mn-step-d">후행담당자가 결과 입력</div></div>
+        <div class="mn-step"><div class="mn-step-t">④ 점검 · 확인</div><div class="mn-step-d">점검담당자가 결과 입력</div></div>
         <div class="mn-arrow">▶</div>
         <div class="mn-step"><div class="mn-step-t">⑤ 완료 / NG 대책</div><div class="mn-step-d">NG면 재발방지대책까지 입력</div></div>
       </div>
-      <div class="mn-tip">변동점은 <b>발생 부서가 등록</b>하고, <b>지정된 후행담당자가 점검</b>하는 구조입니다. 등록은 전 직원이 가능합니다.</div>
+      <div class="mn-tip">변동점은 <b>발생 부서가 등록</b>하고, <b>지정된 점검담당자가 점검</b>하는 구조입니다. 등록은 전 직원이 가능합니다.</div>
     </div>
     <div class="mn-card">
       <h5>상태 배지의 뜻</h5>
       <div class="mn-tblwrap"><table class="mn-table">
         <thead><tr><th>배지</th><th>의미</th><th>다음에 할 일</th></tr></thead>
         <tbody>
-          <tr><td><b>점검대기</b></td><td>등록은 되었으나 아직 점검 결과가 입력되지 않은 상태</td><td>후행담당자가 점검 입력</td></tr>
+          <tr><td><b>점검대기</b></td><td>등록은 되었으나 아직 점검 결과가 입력되지 않은 상태</td><td>점검담당자가 점검 입력</td></tr>
           <tr><td><b>변경예정 D-N</b></td><td>변경일이 아직 오지 않은 건(미리 등록). 변경일 이후에 점검</td><td>변경일까지 대기</td></tr>
-          <tr><td><b>지연 N일</b></td><td>변경일(늦게 등록한 건은 등록일)부터 2일이 지나도록 점검 결과가 없는 상태. 목록에서 주황색 줄로 표시</td><td>후행담당자가 바로 점검 입력</td></tr>
+          <tr><td><b>지연 N일</b></td><td>변경일(늦게 등록한 건은 등록일)부터 2일이 지나도록 점검 결과가 없는 상태. 목록에서 주황색 줄로 표시</td><td>점검담당자가 바로 점검 입력</td></tr>
           <tr><td><b>점검완료</b></td><td>점검 결과가 양호(또는 기타)로 입력되어 마무리된 상태</td><td>없음 (종결)</td></tr>
-          <tr><td><b>NG 대책미입력</b></td><td>점검 결과가 NG인데 재발방지대책이 아직 없는 상태</td><td>후행담당자 또는 관리자가 대책 입력</td></tr>
+          <tr><td><b>NG 대책미입력</b></td><td>점검 결과가 NG인데 재발방지대책이 아직 없는 상태</td><td>점검담당자 또는 관리자가 대책 입력</td></tr>
           <tr><td><b>NG 대책완료</b></td><td>NG였으나 재발방지대책까지 입력이 끝난 상태</td><td>없음 (종결)</td></tr>
         </tbody>
       </table></div>
       <div class="mn-warn"><b>NG 대책미입력</b>(빨간 줄)과 <b>지연</b>(주황 줄)은 가장 먼저 처리해야 하는 상태입니다. 고객사 심사나 내부 감사에서 미조치 건으로 지적될 수 있습니다.</div>
-      <div class="mn-tip"><b>지연 기준은 리마인더 메일과 같습니다.</b> <b>변경일</b>부터 2일이 지나면 후행담당자에게 메일이 가고, 화면에도 같은 시점부터 「지연」으로 표시됩니다.<br>· 미리 등록한 건(변경일이 미래)은 변경일 전까지 「변경예정」으로 표시되고 지연이 되지 않습니다.<br>· 지난 변동점을 뒤늦게 등록한 건은 <b>등록한 날</b>부터 셉니다. 그래서 등록하자마자 지연으로 뜨지 않습니다.</div>
+      <div class="mn-tip"><b>지연 기준은 리마인더 메일과 같습니다.</b> <b>변경일</b>부터 2일이 지나면 점검담당자에게 메일이 가고, 화면에도 같은 시점부터 「지연」으로 표시됩니다.<br>· 미리 등록한 건(변경일이 미래)은 변경일 전까지 「변경예정」으로 표시되고 지연이 되지 않습니다.<br>· 지난 변동점을 뒤늦게 등록한 건은 <b>등록한 날</b>부터 셉니다. 그래서 등록하자마자 지연으로 뜨지 않습니다.</div>
     </div>`});
 
   secs.push({ id:"register", ix:"3", title:"변동점 등록 방법",
-    lead:"[등록] 탭에서 1번부터 3번까지 순서대로 작성하고 맨 아래 [등록] 버튼을 누르면 됩니다.",
+    lead:"[등록] 탭에서 1번부터 3번까지 순서대로 작성하고 화면 아래에 항상 떠 있는 [등록] 버튼을 누르면 됩니다.",
     html:`
     <div class="mn-card">
       <h5>입력 항목 한눈에 보기</h5>
@@ -1237,20 +1323,19 @@ function manualSections(){
           <tr><td><b>2. 변동점 내용</b></td><td>필수</td><td>무엇이 어떻게 바뀌었는지 한 문장으로. (예: CV1 칵핏 조립 3공정 작업자 교체)</td></tr>
           <tr><td><b>2. 변경 전 / 변경 후</b></td><td>필수</td><td>바뀌기 전 상태와 바뀐 후 상태를 각각 적습니다. 비교가 되도록 같은 기준으로 쓰는 것이 좋습니다.</td></tr>
           <tr><td><b>2. 첨부</b></td><td>선택</td><td>변경 전 / 변경 후 각각 첨부할 수 있습니다. 사진이 있으면 점검이 훨씬 빠릅니다.</td></tr>
-          <tr><td><b>3. 점검 후행 담당자</b></td><td>필수</td><td>이 변동점을 확인해줄 사람을 지정합니다. <b>복수 지정 가능</b>합니다.</td></tr>
+          <tr><td><b>3. 점검담당자</b></td><td>필수</td><td>이 변동점을 확인해줄 사람을 지정합니다. <b>복수 지정 가능</b>합니다.</td></tr>
           <tr><td><b>문서번호</b></td><td>자동</td><td>SYAT - Change Point - 등록일(YYMMDD) - 당일 순번. 등록할 때 서버에서 자동으로 부여됩니다.</td></tr>
         </tbody>
       </table></div>
     </div>
     <div class="mn-card">
-      <h5>후행담당자 찾는 방법 (3번)</h5>
+      <h5>점검담당자 찾는 방법 (3번)</h5>
       <ul class="mn-list">
-        <li><b>부서 필터</b>로 팀을 먼저 고르면, 그 팀 사람만 목록에 남습니다.</li>
-        <li><b>이름 검색</b>에 이름 일부를 입력하면 바로 걸러집니다. (부서 필터와 함께 적용됩니다)</li>
-        <li>이름을 <b>누를 때마다 선택 / 해제</b>됩니다. Ctrl 키 없이 여러 명을 고를 수 있습니다. 선택한 사람은 목록 아래 칩으로 표시되고, 칩의 <b>×</b>로 뺄 수 있습니다.</li>
-        <li>내가 예전에 자주 지정한 사람은 <b>"최근 지정"</b> 버튼으로 위에 나옵니다. 누르면 바로 추가됩니다.</li>
+        <li>검색칸을 누르면 전체 명단이 열립니다. <b>이름 · 초성(ㅎㄱㄷ) · 부서(품질)</b> 중 아무거나 입력하면 바로 걸러집니다.</li>
+        <li>이름을 <b>누를 때마다 선택 / 해제</b>됩니다. Ctrl 키 없이 여러 명을 고를 수 있습니다. 선택한 사람은 검색칸 위에 표시되고, 칩의 <b>×</b>로 뺄 수 있습니다.</li>
+        <li>내가 예전에 자주 지정한 사람은 <b>"최근 지정"</b> 버튼으로 나옵니다. 누르면 바로 추가됩니다.</li>
       </ul>
-      <div class="mn-tip">목록에 나오지 않는 사람이 있다면, 해당 부서가 <b>후행담당자 제외 부서</b>로 설정되어 있거나 계정이 없는 경우입니다. 관리자에게 문의해주세요.</div>
+      <div class="mn-tip">목록에 나오지 않는 사람이 있다면, 해당 부서가 <b>점검담당자 제외 부서</b>로 설정되어 있거나 계정이 없는 경우입니다. 관리자에게 문의해주세요.</div>
     </div>
     <div class="mn-card">
       <h5>첨부파일 올리기</h5>
@@ -1271,10 +1356,10 @@ function manualSections(){
       <h5>등록할 때 자주 막히는 부분</h5>
       <ul class="mn-list">
         <li><b>점검일자가 변경일자보다 빠르면 저장되지 않습니다.</b> 아직 일어나지 않은 변동점을 점검할 수는 없기 때문입니다. 날짜를 다시 확인해주세요.</li>
-        <li>[등록] 버튼 위에 <b>"필수 0 / 8 · 남은 항목"</b>이 표시됩니다. 항목 이름을 누르면 그 칸으로 이동합니다. 빈 칸이 있는 채로 [등록]을 누르면 빈 칸이 <b>빨간 테두리</b>로 표시됩니다.</li>
+        <li>[등록] 버튼 옆에 <b>"필수 0 / 8 · 남은 항목"</b>이 표시됩니다. 항목 이름을 누르면 그 칸으로 이동합니다. 빈 칸이 있는 채로 [등록]을 누르면 빈 칸이 <b>빨간 테두리</b>로 표시됩니다.</li>
         <li>저장에 실패해도 <b>작성한 내용은 사라지지 않습니다.</b> 원인을 고친 뒤 다시 [등록]을 누르시면 됩니다.</li>
       </ul>
-      <div class="mn-ok">등록이 완료되면 지정한 <b>후행담당자에게 안내 메일이 자동 발송</b>됩니다. 메일에는 이 시스템 접속 링크가 함께 들어갑니다.</div>
+      <div class="mn-ok">등록이 완료되면 지정한 <b>점검담당자에게 안내 메일이 자동 발송</b>됩니다. 메일에는 이 시스템 접속 링크가 함께 들어갑니다.</div>
     </div>
     <div class="mn-card">
       <h5>작성 중 자동 임시저장 · 복사해서 새로 등록</h5>
@@ -1288,7 +1373,7 @@ function manualSections(){
       <h5>잘못 등록했을 때 — 수정 · 삭제</h5>
       <ul class="mn-list">
         <li><b>수정</b>은 <b>등록한 본인</b> 또는 <b>마스터관리자</b>만 할 수 있습니다. [현황] 또는 [점검/확인]에서 해당 건을 열고 <span class="mn-key">수정</span> 버튼을 누르세요.</li>
-        <li>고칠 수 있는 항목: 변경일자 · 고객사 · 차종/라인 · 4M · 내용 · 변경 전/후 · <b>변경 전/후 첨부(추가 · 빼기)</b> · 후행담당자(추가 · 빼기). 등록자 정보와 문서번호는 바꿀 수 없습니다(등록자 정보는 관리자만).</li>
+        <li>고칠 수 있는 항목: 변경일자 · 고객사 · 차종/라인 · 4M · 내용 · 변경 전/후 · <b>변경 전/후 첨부(추가 · 빼기)</b> · 점검담당자(추가 · 빼기). 등록자 정보와 문서번호는 바꿀 수 없습니다(등록자 정보는 관리자만).</li>
         <li><b>점검이 완료된 건은 관리자만 수정</b>할 수 있습니다. 점검한 내용과 기록이 달라지지 않게 하기 위해서입니다. 고칠 것이 있으면 관리자에게 요청하세요.</li>
         <li><b>삭제</b>는 <b>마스터관리자</b>만 가능합니다.</li>
         <li>수정 내역은 <b>변경이력</b>으로 별도 기록됩니다. 임의 수정은 삼가주세요.</li>
@@ -1296,15 +1381,16 @@ function manualSections(){
     </div>`});
 
   secs.push({ id:"inspect", ix:"4", title:"점검 · 확인 입력 방법",
-    lead:"[점검 / 확인] 탭에서 점검 대기 건을 열어 결과를 입력합니다. 지정된 후행담당자와 관리자만 입력할 수 있습니다.",
+    lead:"[점검 / 확인] 탭에서 점검 대기 건을 열어 결과를 입력합니다. 지정된 점검담당자와 관리자만 입력할 수 있습니다.",
     html:`
     <div class="mn-card">
       <h5>내가 처리해야 할 건 찾기</h5>
       <ul class="mn-list">
-        <li>로그인하면 <b>[등록] 탭 맨 위에 "내 미처리 변동점" 알림</b>이 나타납니다. 이 알림을 누르면 바로 점검 화면으로 이동합니다.</li>
+        <li>지금 점검할 내 담당 건이 있으면 로그인할 때 <b>[점검 / 확인] 화면이 먼저</b> 열립니다. 없으면 [등록] 화면이 열립니다.</li>
+        <li><b>메일 알림</b>: 등록되면 바로, 변경 <b>하루 전</b>(토·일·월 변경 건은 금요일), 2일 이상 점검이 안 되면 매일 담당자에게 메일이 갑니다.</li>
         <li><b>[점검 / 확인]</b> 탭 위쪽의 <span class="mn-key">내 담당만</span> / <span class="mn-key">전체</span>로 보는 범위를 고릅니다. 마지막 선택은 기억됩니다.</li>
         <li><b>지금 점검할 건</b> — 변경일이 지났거나 오늘인 건입니다. <b>오래 기다린 건이 맨 위</b>에 옵니다.</li>
-        <li><b>변경 예정</b> — 미리 등록되어 아직 변경일이 오지 않은 건입니다. 지연으로 세지 않습니다. 초품 확인 일정을 미리 잡는 데 참고하세요.</li>
+        <li><b>변경 예정</b> — 미리 등록되어 아직 변경일이 오지 않은 건입니다. 지연으로 세지 않습니다. 변경일 전에는 점검을 저장할 수 없어 <span class="mn-key">내용 보기</span>만 나옵니다. 초품 확인 일정을 미리 잡는 데 참고하세요.</li>
         <li>담당자가 아닌 건은 "담당자만 처리 가능"으로 표시됩니다.</li>
         <li>탭 이름 옆 숫자 배지는 <b>내가 처리해야 할 건수</b>입니다.</li>
       </ul>
@@ -1329,7 +1415,7 @@ function manualSections(){
     <div class="mn-card">
       <h5>NG 재발방지대책</h5>
       <ul class="mn-list">
-        <li>입력 권한은 <b>해당 건의 후행담당자</b> 또는 <b>마스터관리자</b>에게만 있습니다.</li>
+        <li>입력 권한은 <b>해당 건의 점검담당자</b> 또는 <b>마스터관리자</b>에게만 있습니다.</li>
         <li>대책이 비어 있는 동안은 <b>NG 대책미입력</b> 상태로 남고, 대시보드에서 계속 집계됩니다.</li>
         <li>내용은 <b>원인 → 조치 → 재발방지</b> 순서로 쓰는 것이 좋습니다. 원인만 적고 끝내지 마세요.</li>
         <li><b>NG인데 점검확인 첨부가 없으면</b> 저장할 때 한 번 더 묻습니다. <span class="mn-key">첨부 추가하기</span>를 누르면 첨부 칸으로 이동하고, <span class="mn-key">첨부 없이 저장</span>을 누르면 그대로 저장됩니다.</li>
@@ -1350,7 +1436,7 @@ function manualSections(){
         <li>다른 사람이 방금 등록·점검한 내용을 보려면 <span class="mn-key">↻ 새로고침</span>을 누르세요. 다른 창을 보다 5분 이상 지나 돌아오면 자동으로 새로 불러옵니다 (작성 중일 때는 제외).</li>
         <li>상세 화면 위쪽에 <b>등록 → 변경 → 점검 (→ NG 대책)</b> 진행 단계가 표시됩니다. <span class="mn-key">인쇄</span>를 누르면 결재칸이 있는 <b>A4 한 장 기록</b>으로 출력됩니다 (심사·고객 대응용).</li>
         <li>상세 화면에서 <b>사진을 누르면 크게 볼 수 있습니다.</b> 확대한 사진을 닫아도 상세 화면은 닫히지 않습니다.</li>
-        <li><b>휴대폰</b>에서는 표 대신 <b>카드 형태</b>로 보여 옆으로 밀지 않고도 내용을 확인할 수 있습니다.</li>
+        <li><b>휴대폰</b>에서는 표 대신 <b>카드 형태</b>로 보입니다. 상태·고객사·담당자·기간 조건은 검색칸 옆 <span class="mn-key">필터</span>를 누르면 열리고, 다운로드는 카드를 눌러 상세 화면에서 합니다.</li>
       </ul>
     </div>
     <div class="mn-card">
@@ -1389,7 +1475,7 @@ function manualSections(){
     <div class="mn-card">
       <h5>담당자별 처리 현황</h5>
       <ul class="mn-list">
-        <li>후행담당자마다 <b>미처리 · 그중 지연 · NG 대책 미입력 · 완료 · 평균 처리일</b>을 보여줍니다. 지연이 많은 사람이 위에 옵니다.</li>
+        <li>점검담당자마다 <b>미처리 · 그중 지연 · NG 대책 미입력 · 완료 · 평균 처리일</b>을 보여줍니다. 지연이 많은 사람이 위에 옵니다. 처리할 건이 없는 사람은 접혀 있으며, 표 아래 버튼을 누르면 모두 보입니다.</li>
         <li>줄을 누르면 그 담당자에게 배정된 건 목록이 열립니다. 문제가 있는 건이 위에 나옵니다.</li>
         <li>담당자가 여러 명인 건은 <b>각 담당자에게 모두</b> 집계됩니다. 그래서 담당자별 숫자를 더하면 전체 건수보다 클 수 있습니다.</li>
       </ul>
@@ -1445,12 +1531,12 @@ function manualSections(){
         <div class="mn-warn">역할을 <b>일반</b>으로 바꾸거나 계정을 <b>중지</b>하면, 그 사람의 기존 로그인 세션은 즉시 무효화됩니다.</div>
       </div>
       <div class="mn-card">
-        <h5>선택 항목 편집 — 차종 / 라인 · 4M · 후행담당자 제외 부서</h5>
+        <h5>선택 항목 편집 — 차종 / 라인 · 4M · 점검담당자 제외 부서</h5>
         <ul class="mn-list">
           <li>[등록] 탭 <b>1번 카드(기본 정보)의 <span class="mn-key">항목 편집</span></b> 버튼에서 관리합니다.</li>
           <li><b>차종 / 설비 / 라인</b> — 신규 라인이 생기면 여기서 추가합니다.</li>
           <li><b>4M 구분</b> — 사람 · 설비 · 재료 · 방법. 특별한 사유가 없으면 바꾸지 않는 것이 좋습니다.</li>
-          <li><b>후행담당자 제외 부서</b> — 여기에 넣은 부서는 후행담당자 선택 목록에 나타나지 않습니다. (임원 · 인사노무팀 · 기획재무팀 · 현장직 등)</li>
+          <li><b>점검담당자 제외 부서</b> — 여기에 넣은 부서는 점검담당자 선택 목록에 나타나지 않습니다. (임원 · 인사노무팀 · 기획재무팀 · 현장직 등)</li>
         </ul>
         <p style="margin-top:10px;"><b>순서 바꾸기 · 추가 — 화면에서 다 고친 뒤 [저장] 한 번</b></p>
         <ul class="mn-list">
@@ -1511,11 +1597,11 @@ function manualSections(){
     </div>
     <div class="mn-card">
       <h5>점검 입력 버튼이 없고 "담당자만 처리 가능"이라고 나옵니다.</h5>
-      <p>그 건의 <b>후행담당자로 지정되지 않은 것</b>입니다. 본인이 처리해야 하는 건이라면, 등록자에게 후행담당자 수정을 요청하거나 관리자에게 문의해주세요.</p>
+      <p>그 건의 <b>점검담당자로 지정되지 않은 것</b>입니다. 본인이 처리해야 하는 건이라면, 등록자에게 점검담당자 수정을 요청하거나 관리자에게 문의해주세요.</p>
     </div>
     <div class="mn-card">
-      <h5>후행담당자 목록에 찾는 사람이 없습니다.</h5>
-      <p>해당 부서가 <b>후행담당자 제외 부서</b>로 설정되어 있거나, 계정이 아직 없거나 중지된 경우입니다. 관리자에게 문의해주세요.</p>
+      <h5>점검담당자 목록에 찾는 사람이 없습니다.</h5>
+      <p>해당 부서가 <b>점검담당자 제외 부서</b>로 설정되어 있거나, 계정이 아직 없거나 중지된 경우입니다. 관리자에게 문의해주세요.</p>
     </div>
     <div class="mn-card">
       <h5>엑셀 · ZIP 다운로드 버튼이 눌리지 않습니다.</h5>
@@ -1855,7 +1941,7 @@ function confirmPopup(title, message, onConfirm, opts){
 }
 
 /* ---------- 마스터 데이터 편집 모달 (차종/설비/라인, 4M구분 통합) ---------- */
-const MASTER_CATEGORIES = { lines: "차종/설비/라인", m4: "4M 구분", excludedFollowDepts: "후행담당자 제외 부서" };
+const MASTER_CATEGORIES = { lines: "차종/설비/라인", m4: "4M 구분", excludedFollowDepts: "점검담당자 제외 부서" };
 /* 항목 편집 — 화면에서 마음껏 고친 뒤 [저장] 한 번으로 서버에 반영.
  *  - ▲▼ / ⠿ 끌어놓기 / 순번 눌러 위치 입력 / 이름순 정렬 / 추가 위치 지정 → 모두 화면에서만 바뀜
  *  - [되돌리기] 누르면 마지막 저장 상태로 복귀, 저장 안 하고 닫으면 확인창
@@ -2245,7 +2331,7 @@ let draftTimer = null;
 function scheduleDraftSave(){ clearTimeout(draftTimer); draftTimer = setTimeout(saveDraftNow, 500); }
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden") saveDraftNow(); });
 /* 필수 항목 진행 표시 */
-const REG_REQUIRED = [["f-date","변경일자"],["f-customer","고객사"],["f-line","차종/라인"],["f-m4","4M 구분"],["f-content","변동점 내용"],["f-before","변경 전"],["f-after","변경 후"],["f-followname","후행담당자"]];
+const REG_REQUIRED = [["f-date","변경일자"],["f-customer","고객사"],["f-line","차종/라인"],["f-m4","4M 구분"],["f-content","변동점 내용"],["f-before","변경 전"],["f-after","변경 후"],["f-followname","점검담당자"]];
 function regMissing(){
   const d = readRegForm();
   const map = { "f-date": d.date, "f-customer": d.customer, "f-line": d.line, "f-m4": d.m4, "f-content": d.content.trim(), "f-before": d.before.trim(), "f-after": d.after.trim(), "f-followname": d.follow.length ? "y" : "" };
@@ -2258,12 +2344,14 @@ function updateRegProgress(){
   const done = REG_REQUIRED.length - miss.length;
   el.innerHTML = miss.length === 0
     ? `<span class="rp-ok">필수 항목을 모두 입력했습니다</span>`
-    : `필수 <b>${done}</b> / ${REG_REQUIRED.length} · 남은 항목: ${miss.map(m => `<a href="#" class="rp-go" data-go="${m[0]}">${m[1]}</a>`).join(", ")}`;
+    : `<span class="rp-n">필수 <b>${done}</b> / ${REG_REQUIRED.length}</span><span class="rp-list">남은 항목: ${miss.map(m => `<a href="#" class="rp-go" data-go="${m[0]}">${m[1]}</a>`).join(", ")}</span>`;
   el.querySelectorAll(".rp-go").forEach(a => a.onclick = (e) => { e.preventDefault(); focusRegField(a.dataset.go); });
-  REG_REQUIRED.forEach(([id]) => { const f = document.getElementById(id); if(f) f.classList.remove("is-missing"); });
+  REG_REQUIRED.forEach(([id]) => { const f = regFieldEl(id); if(f) f.classList.remove("is-missing"); });
 }
+/* 점검담당자는 값 저장용 선택칸이 숨겨져 있어, 화면에 보이는 검색칸을 대신 가리킨다 */
+function regFieldEl(id){ return document.getElementById(id === "f-followname" ? "f-follow-search" : id); }
 function focusRegField(id){
-  const f = document.getElementById(id); if(!f) return;
+  const f = regFieldEl(id); if(!f) return;
   f.scrollIntoView({ behavior: "smooth", block: "center" });
   setTimeout(() => { if(f.classList.contains("date-input-trigger")) f.click(); else f.focus(); }, 250);
 }
@@ -2271,7 +2359,7 @@ function renderRegisterTab(){
   const docnum = previewDocNumber();
   const myPending = items.filter(it => it.status === "등록" && String(it.followName||"").split(",").map(n=>n.trim()).indexOf(currentUser.name) !== -1);
   const pendingBanner = myPending.length > 0 ? `
-  <div class="card" style="background:var(--accent-light, #fdf4e8);border-left:4px solid var(--accent);margin-bottom:12px;cursor:pointer;" id="my-pending-banner">
+  <div class="card" style="${myPending.some(isDelayed) ? "--accent:#B45309;--accent-light:var(--warn-light);" : ""}background:var(--accent-light);border-left:4px solid var(--accent);margin-bottom:12px;cursor:pointer;" id="my-pending-banner">
     <div style="display:flex;align-items:center;justify-content:space-between;">
       <div>
         <strong style="color:var(--accent);">내가 점검할 변동점 ${myPending.length}건</strong>
@@ -2291,7 +2379,7 @@ function renderRegisterTab(){
     <span><b>${esc(shortId(regPrefill.fromId || ""))}</b> 건의 내용을 복사했습니다. <b>변경일자</b>와 <b>첨부</b>는 새로 입력하세요.</span>
     <button class="btn btn-sm" id="copy-clear" type="button">비우기</button>
   </div>` : "";
-  // 최근에 내가 지정한 후행담당자 (빠른 선택)
+  // 최근에 내가 지정한 점검담당자 (빠른 선택)
   const recentFollow = [];
   items.filter(it => currentUser && it.regName === currentUser.name)
        .sort((a,b) => (Number(b.createdAt)||0) - (Number(a.createdAt)||0))
@@ -2343,13 +2431,13 @@ function renderRegisterTab(){
     <div class="row" style="margin-top:4px;">
       <div class="field">
         <label>변경 전 첨부</label>
-        <div class="filebox" id="box-before" data-drop="before">클릭 또는 파일을 여기에 끌어놓기 (사진·PDF·PPT·엑셀, 10MB 이하)</div>
+        <div class="filebox" id="box-before" data-drop="before"><span class="desk-only">클릭 또는 파일을 여기에 끌어놓기 (사진·PDF·PPT·엑셀, 10MB 이하)</span><span class="mob-only">사진 찍기 / 파일 선택</span></div>
         <input type="file" id="file-before" accept="image/*,.pdf,.ppt,.pptx,.xls,.xlsx,.doc,.docx" multiple style="display:none;">
         <div class="thumbs" id="thumbs-before"></div>
       </div>
       <div class="field">
         <label>변경 후 첨부</label>
-        <div class="filebox" id="box-after" data-drop="after">클릭 또는 파일을 여기에 끌어놓기 (사진·PDF·PPT·엑셀, 10MB 이하)</div>
+        <div class="filebox" id="box-after" data-drop="after"><span class="desk-only">클릭 또는 파일을 여기에 끌어놓기 (사진·PDF·PPT·엑셀, 10MB 이하)</span><span class="mob-only">사진 찍기 / 파일 선택</span></div>
         <input type="file" id="file-after" accept="image/*,.pdf,.ppt,.pptx,.xls,.xlsx,.doc,.docx" multiple style="display:none;">
         <div class="thumbs" id="thumbs-after"></div>
       </div>
@@ -2358,38 +2446,32 @@ function renderRegisterTab(){
   </div>
 
   <div class="card">
-    <h2><span class="num">3</span>점검 후행 담당자</h2>
-    <div class="row" style="align-items:flex-end;">
-      <div class="field">
-        <label>부서 필터</label>
-        <select id="f-follow-dept-filter">
-          <option value="">전체 부서</option>
-          ${Array.from(new Set(directory.map(d=>d.dept))).sort().map(dept=>`<option>${esc(dept)}</option>`).join("")}
-        </select>
-      </div>
-      <div class="field">
-        <label>이름 검색</label>
-        <input type="text" id="f-follow-search" placeholder="이름을 입력해 검색">
-      </div>
+    <h2><span class="num">3</span>점검담당자</h2>
+    <div id="f-follow-selected" class="fp-picked" aria-live="polite"></div>
+    <div class="field fp" id="fp">
+      <label class="required" for="f-follow-search">이름이나 부서로 찾아 누르세요 (여러 명 가능)</label>
+      <input type="text" id="f-follow-search" placeholder="예: 홍길동, ㅎㄱㄷ, 품질" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fp-list">
+      ${recentFollow.length ? `<div class="recent-follow"><span class="hint" style="margin:0;">최근 지정</span> ${recentFollow.slice(0, 6).map(n => `<button type="button" class="qchip" data-rf="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : ""}
+      <div id="fp-list" class="fp-list" role="listbox" aria-multiselectable="true" style="display:none;"></div>
     </div>
-    ${recentFollow.length ? `<div class="recent-follow"><span class="hint" style="margin:0;">최근 지정:</span> ${recentFollow.slice(0, 6).map(n => `<button type="button" class="qchip" data-rf="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : ""}
-    <div class="field" style="margin-top:8px;">
-      <label class="required">담당자 선택 (복수 가능)</label>
-      <select id="f-followname" multiple size="4" style="min-height:90px;">
-        ${directory.map(d => `<option value="${esc(d.name)}" data-dept="${esc(d.dept)}">${esc(d.name)} (${esc(d.dept)})</option>`).join("")}
-      </select>
-    </div>
-    <div id="f-follow-selected" style="margin-top:6px;"></div>
-    <p class="hint">이름을 누를 때마다 선택 / 해제됩니다 (여러 명 가능). 부서 필터와 이름 검색은 동시에 적용됩니다.</p>
+    <select id="f-followname" multiple style="display:none;" tabindex="-1" aria-hidden="true">
+      ${directory.map(d => `<option value="${esc(d.name)}" data-dept="${esc(d.dept)}">${esc(d.name)}</option>`).join("")}
+    </select>
   </div>
 
   <div class="reg-submit-meta">문서번호 <span class="docnum-badge" id="docnum-preview">${docnum}</span> <span class="reg-who-hint">예시 번호 · 실제 번호는 등록 시 자동 부여</span></div>
-  <div class="reg-progress" id="reg-progress" aria-live="polite"></div>
-
-  <button class="btn btn-primary btn-block" id="btn-submit-register" style="padding:12px;font-size:14.5px;">등록</button>
+  <div class="reg-bar">
+    <div class="reg-progress" id="reg-progress" aria-live="polite"></div>
+    <button class="btn btn-primary" id="btn-submit-register" type="button">등록</button>
+  </div>
   `;
 }
 
+/* 초성 뽑기: 홍길동 → ㅎㄱㄷ */
+function choseong(str){
+  const C = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+  return Array.from(String(str || "")).map(ch => { const c = ch.charCodeAt(0) - 0xAC00; return c >= 0 && c < 11172 ? C[Math.floor(c / 588)] : ch; }).join("");
+}
 function bindRegisterTab(){
   attachDatePicker("f-date");
   ["f-line","f-m4"].forEach(id => { const el = document.getElementById(id); if(el) el.addEventListener("change", renderRecentHint); });
@@ -2430,50 +2512,65 @@ function bindRegisterTab(){
   renderThumbs("thumbs-before", regImages.before);
   renderThumbs("thumbs-after", regImages.after);
 
-  // 후행담당자: 부서 필터 + 이름 검색(동시 적용) + 복수선택
-  const deptFilter = document.getElementById("f-follow-dept-filter");
+  // 점검담당자: 검색칸 하나(이름·초성·부서) + 누르면 선택/해제. 값은 숨긴 선택칸(f-followname)에 보관
   const nameSearch = document.getElementById("f-follow-search");
   const followSelect = document.getElementById("f-followname");
   const followSelected = document.getElementById("f-follow-selected");
-  const applyFollowFilter = () => {
-    const dept = deptFilter.value;
-    const kw = nameSearch.value.trim().toLowerCase();
-    Array.from(followSelect.options).forEach(opt => {
-      const deptOk = !dept || opt.dataset.dept === dept;
-      const nameOk = !kw || opt.value.toLowerCase().includes(kw);
-      opt.style.display = (deptOk && nameOk) ? "" : "none";
-    });
+  const fpBox = document.getElementById("fp"), fpList = document.getElementById("fp-list");
+  const fpOptions = () => Array.from(followSelect.options).filter(o => o.value);
+  const fpMatches = () => {
+    const kw = nameSearch.value.replace(/\s+/g, "").toLowerCase();
+    return fpOptions().filter(o => !kw || o.value.toLowerCase().includes(kw) || choseong(o.value).includes(kw) || String(o.dataset.dept || "").toLowerCase().includes(kw));
   };
-  deptFilter.onchange = applyFollowFilter;
-  nameSearch.oninput = applyFollowFilter;
-  const renderFollowChips = () => {
-    const names = Array.from(followSelect.selectedOptions).map(o => o.value).filter(Boolean);
-    followSelected.innerHTML = names.length > 0
-      ? names.map(n => `<span class="pick-chip">${esc(n)}<button type="button" data-unpick="${esc(n)}" aria-label="${esc(n)} 빼기">×</button></span>`).join("")
-      : "";
+  const fpRender = () => {
+    const list = fpMatches();
+    fpList.innerHTML = list.length
+      ? list.map(o => `<button type="button" role="option" class="fp-opt ${o.selected ? "on" : ""}" aria-selected="${o.selected}" data-pick="${esc(o.value)}"><span class="fp-chk">${o.selected ? "✓" : ""}</span><b>${esc(o.value)}</b><span class="fp-dept">${esc(o.dataset.dept || "")}</span></button>`).join("")
+      : `<div class="fp-none">찾는 사람이 없습니다. 이름을 다시 확인하거나 관리자에게 문의해주세요.</div>`;
   };
-  followSelect.onchange = () => { renderFollowChips(); updateRegProgress(); scheduleDraftSave(); };
-  // Ctrl 없이 클릭만으로 선택/해제 (PC). 휴대폰은 기본 선택창 그대로
-  followSelect.addEventListener("mousedown", (e) => {
-    const opt = e.target.closest ? e.target.closest("option") : null;
-    if(!opt || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    const top = followSelect.scrollTop;
-    opt.selected = !opt.selected;
-    followSelect.focus();
-    setTimeout(() => { followSelect.scrollTop = top; }, 0);
+  const fpOpen = (on) => {
+    const was = fpList.style.display !== "none";
+    fpList.style.display = on ? "block" : "none";
+    nameSearch.setAttribute("aria-expanded", on ? "true" : "false");
+    if(on){ fpRender(); if(!was) fpList.scrollIntoView({ block: "nearest" }); }
+  };
+  const fpToggle = (name) => {
+    const o = fpOptions().find(o => o.value === name); if(!o) return;
+    o.selected = !o.selected;
     followSelect.dispatchEvent(new Event("change"));
-  });
-  // 선택된 사람 칩의 × 로 빼기
-  followSelected.addEventListener("click", (e) => {
-    const x = e.target.closest("[data-unpick]"); if(!x) return;
-    const o = Array.from(followSelect.options).find(o => o.value === x.dataset.unpick);
-    if(o){ o.selected = false; followSelect.dispatchEvent(new Event("change")); }
-  });
-  document.querySelectorAll(".recent-follow [data-rf]").forEach(b => b.onclick = () => {
-    const o = Array.from(followSelect.options).find(o => o.value === b.dataset.rf);
-    if(o){ o.selected = !o.selected; followSelect.dispatchEvent(new Event("change")); }
-  });
+  };
+  followSelect.onchange = () => {
+    const names = Array.from(followSelect.selectedOptions).map(o => o.value).filter(Boolean);
+    followSelected.innerHTML = names.map(n => `<span class="pick-chip">${esc(n)}<button type="button" data-unpick="${esc(n)}" aria-label="${esc(n)} 빼기">×</button></span>`).join("");
+    document.querySelectorAll(".recent-follow [data-rf]").forEach(b => b.classList.toggle("on", names.indexOf(b.dataset.rf) !== -1));
+    if(fpList.style.display !== "none"){ const top = fpList.scrollTop; fpRender(); fpList.scrollTop = top; }
+    updateRegProgress(); scheduleDraftSave();
+  };
+  nameSearch.onfocus = () => fpOpen(true);
+  nameSearch.onclick = () => fpOpen(true);
+  nameSearch.oninput = () => { fpOpen(true); fpList.scrollTop = 0; };
+  nameSearch.onkeydown = (e) => {
+    if(e.isComposing) return;
+    if(e.key === "Enter"){ e.preventDefault(); const m = fpMatches(); if(nameSearch.value.trim() && m.length === 1){ fpToggle(m[0].value); nameSearch.value = ""; fpRender(); } }
+    else if(e.key === "Escape") fpOpen(false);
+  };
+  fpList.addEventListener("mousedown", (e) => e.preventDefault());   // 누르는 동안 검색칸 커서 유지
+  fpList.onclick = (e) => {
+    const b = e.target.closest("[data-pick]"); if(!b) return;
+    if(nameSearch.value){ nameSearch.value = ""; fpToggle(b.dataset.pick); fpRender(); fpList.scrollTop = 0; }
+    else fpToggle(b.dataset.pick);
+  };
+  followSelected.addEventListener("click", (e) => { const x = e.target.closest("[data-unpick]"); if(x) fpToggle(x.dataset.unpick); });
+  document.querySelectorAll(".recent-follow [data-rf]").forEach(b => b.onclick = () => fpToggle(b.dataset.rf));
+  if(!window.__fpOutsideBound){
+    window.__fpOutsideBound = true;
+    document.addEventListener("click", (e) => {
+      const box = document.getElementById("fp"), l = document.getElementById("fp-list");
+      if(box && l && l.style.display !== "none" && e.target.isConnected && !box.contains(e.target)){
+        l.style.display = "none"; document.getElementById("f-follow-search").setAttribute("aria-expanded", "false");
+      }
+    });
+  }
   // 임시저장 · 진행 표시
   REG_FIELDS.forEach(id => { const el = document.getElementById(id); if(el){ el.addEventListener("input", () => { updateRegProgress(); scheduleDraftSave(); }); el.addEventListener("change", () => { updateRegProgress(); scheduleDraftSave(); }); } });
   const dl = document.getElementById("draft-load"), dd = document.getElementById("draft-drop");
@@ -2498,12 +2595,12 @@ function bindRegisterTab(){
     if(!date || !line || !customer || !m4 || !content || !before || !after || followNames.length === 0){
       const miss = regMissing();
       const rp = document.getElementById("reg-progress"); if(rp) rp.classList.add("tried");
-      miss.forEach(([id]) => { const f = document.getElementById(id); if(f) f.classList.add("is-missing"); });
+      miss.forEach(([id]) => { const f = regFieldEl(id); if(f) f.classList.add("is-missing"); });
       showToast("빠진 필수 항목: " + miss.map(m => m[1]).join(", "), 4000);
       if(miss.length) focusRegField(miss[0][0]);
       return;
     }
-    confirmPopup("등록 확인", "입력하신 내용으로 변동점을 등록하시겠습니까?\n후행담당자: " + followNames.join(", "), async () => {
+    confirmPopup("등록 확인", "입력하신 내용으로 변동점을 등록하시겠습니까?\n점검담당자: " + followNames.join(", "), async () => {
       const item = {
         regDate: date,
         line: line,
@@ -2529,9 +2626,9 @@ function bindRegisterTab(){
       regImages = { before: [], after: [] };
       clearDraft();
       let emailNote = "";
-      if(json.emailStatus === "발송성공") emailNote = " (후행담당자에게 이메일 발송 완료)";
+      if(json.emailStatus === "발송성공") emailNote = " (점검담당자에게 이메일 발송 완료)";
       else if(json.emailStatus === "발송실패") emailNote = " (⚠ 이메일 발송에 실패했습니다. 관리자에게 문의해주세요)";
-      else if(json.emailStatus === "미대상") emailNote = " (⚠ 후행담당자의 이메일 주소가 등록되어 있지 않아 메일을 보내지 못했습니다)";
+      else if(json.emailStatus === "미대상") emailNote = " (⚠ 점검담당자의 이메일 주소가 등록되어 있지 않아 메일을 보내지 못했습니다)";
       showToast("등록되었습니다. 문서번호: " + json.id + emailNote, 4000);
       render();
     });
@@ -2657,12 +2754,14 @@ function renderRecentHint(){
   }
   box.style.display = "block";
 }
-/* 후행담당자가 복수일 때 "오양제,이의섭"처럼 쉼표로 저장된다.
+/* 점검담당자가 복수일 때 "오양제,이의섭"처럼 쉼표로 저장된다.
    문자열 전체를 비교하면 복수 지정 건이 아무에게도 '내 건'으로 잡히지 않으므로 나눠서 비교한다. */
 function isMyFollow(it){
   if(!currentUser) return false;
   return followNames(it).indexOf(currentUser.name) !== -1;
 }
+/* 변경 예정: 아직 변경일이 오지 않아 점검을 저장할 수 없는 건 */
+function isPlanned(it){ const d = daysWaiting(it); return it.status === "등록" && d !== null && d < 0; }
 function rowStateClass(it){
   if(isNgOpen(it)) return "row-ngopen";
   if(isDelayed(it)) return "row-delay";
@@ -2713,10 +2812,9 @@ function mobileCardList(list, mode){
         등록 ${esc(it.regName || "")} → 점검 ${esc(it.followName || "")}
         ${mode === "done" ? `<br>점검일 ${esc(fmtDate(it.inspDate))} · 결과 ${inspResultCell(it)}` : ""}
       </div>
-      ${mode === "pending" ? `<div class="mcard-actions">${canProcessInspection(it)
-          ? `<button class="btn btn-accent" data-open="${esc(it.id)}">점검 입력</button>`
+      ${mode === "pending" ? `<div class="mcard-actions">${isPlanned(it) ? `<button class="btn" data-view="${esc(it.id)}">내용 보기</button>` : canProcessInspection(it)
+          ? `<button class="btn btn-primary" data-open="${esc(it.id)}">점검 입력</button>`
           : `<span class="hint" style="margin:0;">지정된 담당자만 처리할 수 있습니다</span>`}</div>` : ""}
-      ${mode === "status" ? `<div class="mcard-actions"><button class="btn btn-sm" data-dl="${esc(it.id)}">다운로드</button></div>` : ""}
     </div>`).join("")}</div>`;
 }
 
@@ -2740,7 +2838,7 @@ function renderInspectTab(){
     ${mobileCardList(list, "pending")}
     <div class="desk-only" style="overflow-x:auto;">
     <table class="tbl-fixed" style="min-width:900px;">
-      <colgroup><col style="width:112px"><col style="width:84px"><col style="width:90px"><col style="width:120px"><col style="width:56px"><col><col style="width:70px"><col style="width:120px"><col style="width:96px"></colgroup>
+      <colgroup><col style="width:122px"><col style="width:92px"><col style="width:100px"><col style="width:140px"><col style="width:56px"><col><col style="width:76px"><col style="width:130px"><col style="width:104px"></colgroup>
       <thead><tr><th>상태</th><th>문서번호</th><th>변경일</th><th>차종/라인</th><th>4M</th><th>변경내용</th><th>등록자</th><th>점검담당자</th><th></th></tr></thead>
       <tbody>
         ${list.map(it => `
@@ -2753,7 +2851,7 @@ function renderInspectTab(){
             <td title="${esc(it.content)}">${esc(it.content)}</td>
             <td title="${esc(it.regDept)} / ${esc(it.regName)}">${esc(it.regName)}</td>
             <td title="${esc(it.followName)}">${esc(it.followName)}</td>
-            <td>${canProcessInspection(it) ? `<button class="btn btn-sm btn-accent" data-open="${esc(it.id)}">점검 입력</button>` : `<span class="hint" style="margin:0;">담당자만</span>`}</td>
+            <td>${isPlanned(it) ? `<button class="btn btn-sm" data-view="${esc(it.id)}">내용 보기</button>` : canProcessInspection(it) ? `<button class="btn btn-sm btn-primary" data-open="${esc(it.id)}">점검 입력</button>` : `<span class="hint" style="margin:0;">담당자만</span>`}</td>
           </tr>`).join("")}
       </tbody>
     </table>
@@ -2764,7 +2862,7 @@ function renderInspectTab(){
       <button type="button" class="seg-btn ${mineOnly?'on':''}" data-scope="1">내 담당만 <b>${myCount}</b></button>
       <button type="button" class="seg-btn ${!mineOnly?'on':''}" data-scope="0">전체 <b>${allPending.length}</b></button>
     </div>
-    <span class="hint" style="margin:0;">${mineOnly ? "내가 후행담당자로 지정된 건만 보입니다." : "모든 점검 대기 건이 보입니다."}</span>
+    <span class="hint" style="margin:0;">${mineOnly ? "내가 점검담당자로 지정된 건만 보입니다." : "모든 점검 대기 건이 보입니다."}</span>
   </div>
   <div class="card">
     <h2><span class="num">1</span>지금 점검할 건 (${now.length}건)${delayedN ? ` <span class="h2-warn">지연 ${delayedN}</span>` : ""}</h2>
@@ -2783,7 +2881,7 @@ function renderInspectTab(){
     ${mobileCardList(done.slice(0, 10), "done")}
     <div class="desk-only" style="overflow-x:auto;">
     <table class="tbl-fixed" style="min-width:840px;">
-      <colgroup><col style="width:84px"><col style="width:90px"><col style="width:120px"><col style="width:76px"><col><col style="width:132px"><col style="width:90px"><col style="width:70px"><col style="width:106px"></colgroup>
+      <colgroup><col style="width:92px"><col style="width:100px"><col style="width:140px"><col style="width:80px"><col><col style="width:132px"><col style="width:100px"><col style="width:76px"><col style="width:122px"></colgroup>
       <thead><tr><th>문서번호</th><th>변경일</th><th>차종/라인</th><th>고객사</th><th>변경내용</th><th>조치결과</th><th>점검일</th><th>점검자</th><th>NG대책</th></tr></thead>
       <tbody>
         ${done.map(it => `
@@ -2813,10 +2911,11 @@ function bindInspectTab(){
   document.querySelectorAll("[data-open]").forEach(btn => {
     btn.onclick = (e) => { e.stopPropagation(); openInspectModal(btn.dataset.open); };
   });
+  document.querySelectorAll("[data-view]").forEach(btn => { btn.onclick = (e) => { e.stopPropagation(); openDetailModal(btn.dataset.view); }; });
   document.querySelectorAll("#content tr[data-id], #content .mcard[data-id]").forEach(row => {
     row.onclick = () => {
       const it = items.find(x => x.id === row.dataset.id);
-      if(it.status === "등록" && canProcessInspection(it)) openInspectModal(it.id);
+      if(it.status === "등록" && !isPlanned(it) && canProcessInspection(it)) openInspectModal(it.id);
       else openDetailModal(it.id);
     };
   });
@@ -2915,7 +3014,7 @@ function openInspectModal(id){
           <div class="thumbs" id="i-thumbs"></div>
         </div>
         <div class="modal-actions">
-          ${isAdmin() ? `<button class="btn btn-danger" id="insp-delete">삭제</button>` : ""}${canEditItem(it) ? `<button class="btn" id="insp-edit">등록내용 수정</button>` : ""}
+          ${isAdmin() ? `<button class="btn btn-danger" id="insp-delete" style="margin-right:auto;">삭제</button>` : ""}${canEditItem(it) ? `<button class="btn" id="insp-edit">등록내용 수정</button>` : ""}
           <button class="btn" id="insp-cancel">취소</button>
           <button class="btn btn-primary" id="insp-save">저장</button>
         </div>
@@ -3066,29 +3165,27 @@ function renderStatusTab(){
       </div>` : "";
   return `
   <div class="card">
-    <div class="toolbar" style="flex-wrap:wrap;gap:8px;">
-      <input type="text" class="search" id="s-search" placeholder="문서번호 · 등록자 · 라인 · 내용 · 고객사 · LOT NO 검색" style="flex:1;min-width:200px;">
-      <div class="filters" style="flex-wrap:wrap;gap:6px;">
-        <select id="s-status"><option value="">전체 상태</option><option value="등록">점검대기</option><option value="점검완료">점검완료</option></select>
-        <select id="s-customer"><option value="">전체 고객사</option>${CUSTOMERS.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
-        <select id="s-inspector"><option value="">전체 점검담당자</option>${inspectorNames.map(n=>`<option>${esc(n)}</option>`).join("")}</select>
-      </div>
+    <div class="s-top">
+      <input type="text" class="search" id="s-search" placeholder="문서번호 · 라인 · 내용 · 이름 · LOT NO 검색">
+      <button class="btn mob-only s-ftoggle" id="s-ftoggle" type="button" aria-expanded="false" aria-controls="s-filters">필터<span id="s-fn"></span></button>
     </div>
-    <div class="toolbar" style="margin-top:-4px;flex-wrap:wrap;gap:8px;">
-      <div class="filters" style="align-items:center;flex-wrap:wrap;gap:6px;">
-        <span class="hint" style="margin:0;">변경일</span>
-        <input type="text" id="s-from" class="date-input-trigger" readonly placeholder="YYYY-MM-DD" style="width:130px;">
-        <span class="hint" style="margin:0;">~</span>
-        <input type="text" id="s-to" class="date-input-trigger" readonly placeholder="YYYY-MM-DD" style="width:130px;">
-        <button class="btn btn-sm" id="s-reset">초기화</button>
-        <span class="hint" id="s-count" style="margin:0;font-weight:700;"></span>
-        <button class="btn btn-sm" id="s-refresh" title="서버에서 최신 목록 다시 불러오기">↻ 새로고침</button>
-        <span class="hint" style="margin:0;" id="s-loaded">${itemsLoadedAt ? new Date(itemsLoadedAt).toLocaleTimeString("ko-KR", { hour:"2-digit", minute:"2-digit" }) + " 기준" : ""}</span>
-      </div>
-      ${downloadButtons}
+    <div class="s-filters" id="s-filters">
+      <select id="s-status" aria-label="상태"><option value="">전체 상태</option><option value="등록">점검대기</option><option value="점검완료">점검완료</option></select>
+      <select id="s-customer" aria-label="고객사"><option value="">전체 고객사</option>${CUSTOMERS.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
+      <select id="s-inspector" aria-label="점검담당자"><option value="">전체 점검담당자</option>${inspectorNames.map(n=>`<option>${esc(n)}</option>`).join("")}</select>
+      <span class="s-dates"><span class="s-dl">변경일</span>
+        <input type="text" id="s-from" class="date-input-trigger" readonly placeholder="시작일" aria-label="변경일 시작"><span>~</span>
+        <input type="text" id="s-to" class="date-input-trigger" readonly placeholder="종료일" aria-label="변경일 종료"></span>
+      <button class="btn" id="s-reset" type="button">초기화</button>
     </div>
     <div class="quick-chips" id="s-quick" role="group" aria-label="빠른 필터">
       ${STATUS_QUICK.map(([k,l]) => `<button type="button" class="qchip ${statusQuick===k?'on':''}" data-q="${k}">${l}<span class="qn" data-qn="${k}"></span></button>`).join("")}
+    </div>
+    <div class="s-meta">
+      <b id="s-count"></b>
+      <span class="hint" style="margin:0;" id="s-loaded">${itemsLoadedAt ? new Date(itemsLoadedAt).toLocaleTimeString("ko-KR", { hour:"2-digit", minute:"2-digit" }) + " 기준" : ""}</span>
+      <button class="btn btn-sm" id="s-refresh" type="button" title="서버에서 최신 목록 다시 불러오기">↻ 새로고침</button>
+      ${downloadButtons}
     </div>
     <div id="s-table-wrap" style="overflow-x:auto;"></div>
   </div>`;
@@ -3107,21 +3204,21 @@ function statusTableHtml(list){
     ${mobileCardList(list, "status")}
     <table class="desk-only" style="table-layout:fixed;width:100%;min-width:900px;">
       <thead><tr>
-        ${th("id", "문서번호", "96px")}
-        ${th("regDate", "변경일", "92px")}
-        ${th("line", "차종/라인", "110px")}
-        ${th("customer", "고객사", "76px")}
-        ${th("m4", "4M", "52px")}
+        ${th("id", "문서번호", "106px")}
+        ${th("regDate", "변경일", "104px")}
+        ${th("line", "차종/라인", "140px")}
+        ${th("customer", "고객사", "92px")}
+        ${th("m4", "4M", "64px")}
         <th>변경내용</th>
-        ${th("regName", "등록자", "72px")}
-        ${th("followName", "점검담당자", "92px")}
-        ${th("status", "상태", "112px")}
-        <th style="width:84px;"></th>
+        ${th("regName", "등록자", "88px")}
+        ${th("followName", "점검담당자", "118px")}
+        ${th("status", "상태", "124px")}
+        <th style="width:96px;"></th>
       </tr></thead>
       <tbody>
         ${list.map(it => `
           <tr class="row-click ${rowStateClass(it)}" data-id="${esc(it.id)}">
-            <td style="font-family:var(--mono);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(it.id)}">${esc(shortId(it.id))}</td>
+            <td style="font-family:var(--mono);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(it.id)}">${esc(shortId(it.id))}</td>
             <td style="white-space:nowrap;">${esc(fmtDate(it.regDate))}</td>
             <td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${esc(it.line)}">${esc(it.line)}</td>
             <td style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.customer)}</td>
@@ -3178,6 +3275,8 @@ function applyStatusFilter(){
   });
 
   document.getElementById("s-count").textContent = `총 ${list.length}건`;
+  { const n = ["s-status","s-customer","s-inspector","s-from","s-to"].filter(id => document.getElementById(id).value).length;
+    document.getElementById("s-fn").textContent = n ? " " + n : ""; document.getElementById("s-ftoggle").classList.toggle("has", n > 0); }
   const shown = list.slice(0, statusShowN);
   document.getElementById("s-table-wrap").innerHTML = statusTableHtml(shown) +
     (list.length > shown.length ? `<div style="text-align:center;margin-top:12px;"><button class="btn" id="s-more">더 보기 (${shown.length} / ${list.length}건)</button></div>` : "");
@@ -3192,6 +3291,7 @@ function bindStatusTab(){
   const refilter = () => { statusShowN = STATUS_PAGE; applyStatusFilter(); };
   ["s-search"].forEach(id => document.getElementById(id).oninput = refilter);
   ["s-status","s-customer","s-inspector","s-from","s-to"].forEach(id => document.getElementById(id).onchange = refilter);
+  document.getElementById("s-ftoggle").onclick = (e) => { const on = document.getElementById("s-filters").classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", on ? "true" : "false"); };
   const downAllBtn = document.getElementById("s-downall");
   const downXlsxBtn = document.getElementById("s-downxlsx");
   if(downAllBtn) downAllBtn.onclick = downloadAll;
@@ -3297,7 +3397,7 @@ function printItem(it){
     ${row("변경일자", normYmd(it.regDate))}${row("등록일", regDay)}${row("등록자", (it.regDept || "") + " / " + (it.regName || ""))}
     ${row("고객사", it.customer)}${row("차종/설비/라인", it.line)}${row("4M 구분", it.m4)}
     ${row("변동점 내용", it.content)}${row("변경 전", it.beforeContent)}${row("변경 후", it.afterContent)}
-    ${row("후행담당자", (it.followDept || "") + " / " + (it.followName || ""))}
+    ${row("점검담당자", (it.followDept || "") + " / " + (it.followName || ""))}
   </table>
   ${imgs("변경 전 첨부", it.beforeImages)}${imgs("변경 후 첨부", it.afterImages)}
   <h2>■ 점검 결과</h2>
@@ -3337,7 +3437,7 @@ function openDetailModal(id){
           <dt>변동점 내용</dt><dd>${esc(it.content)}</dd>
           <dt>변경 전</dt><dd>${esc(it.beforeContent)}</dd>
           <dt>변경 후</dt><dd>${esc(it.afterContent)}</dd>
-          <dt>후행부서</dt><dd>${esc(it.followDept)} / ${esc(it.followName)}</dd>
+          <dt>점검담당자</dt><dd>${esc(it.followDept)} / ${esc(it.followName)}</dd>
         </dl>
         ${fileBlock("변경 전 첨부", it.beforeImages)}
         ${fileBlock("변경 후 첨부", it.afterImages)}
@@ -3453,7 +3553,7 @@ function openEditModal(id){
           </div>
         </div>
         <div class="hint" style="margin:-6px 0 12px;">× 를 누르면 목록에서 빠지고, [저장]을 눌러야 반영됩니다. 뺀 파일도 기록 보존을 위해 드라이브에는 남겨둡니다.</div>
-        <div class="field"><label class="required">후행담당자</label>
+        <div class="field"><label class="required">점검담당자</label>
           <div id="e-follow-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
           <select id="e-follow-add"></select>
           <div class="hint">담당자를 바꾸지 않으면 메일이 다시 나가지 않습니다. 새로 추가된 담당자에게만 점검 요청 메일이 갑니다.</div>
@@ -3522,7 +3622,7 @@ function openEditModal(id){
     const content = document.getElementById("e-content").value.trim();
     if(!regDate){ showToast("변경일자를 입력해주세요."); return; }
     if(!content){ showToast("변동점 내용을 입력해주세요."); return; }
-    if(follow.length === 0){ showToast("후행담당자를 한 명 이상 지정해주세요."); return; }
+    if(follow.length === 0){ showToast("점검담당자를 한 명 이상 지정해주세요."); return; }
     const dInsp = ymdToDate(it.inspDate), dChg = ymdToDate(regDate);
     if(it.status === "점검완료" && dInsp && dChg && dChg > dInsp){ showToast("변경일자는 점검일자(" + fmtDate(it.inspDate) + ")보다 늦을 수 없습니다."); return; }
     const followChanged = follow.slice().sort().join(",") !== origFollow.slice().sort().join(",");
@@ -3648,7 +3748,7 @@ function buildSummaryText(it){
     `변동점 내용: ${it.content}`,
     `변경 전: ${it.beforeContent}`,
     `변경 후: ${it.afterContent}`,
-    `후행부서/담당자: ${it.followDept} / ${it.followName}`,
+    `점검담당자: ${it.followDept} / ${it.followName}`,
     it.status === "점검완료" ? `점검일자: ${fmtDate(it.inspDate)}` : "",
     it.status === "점검완료" ? `조치결과: ${it.inspResult === "기타" ? it.inspResultEtc : it.inspResult}` : "",
     it.status === "점검완료" ? `점검부서/담당자: ${it.inspDept} / ${it.inspName}` : ""
@@ -3890,10 +3990,13 @@ function buildAssigneeStats(list){
 function renderAssigneeTable(list, rangeText){
   const rows = buildAssigneeStats(list);
   if(rows.length === 0) return `<div class="empty" style="padding:20px 0;">선택한 기간에 배정된 변동점이 없습니다.</div>`;
+  const isRest = r => !(r.open > 0 || r.ngOpen > 0);      // 지금 처리할 것이 없는 사람
+  const restN = rows.filter(isRest).length;
   const n = (v, cls) => v > 0 ? `<span class="${cls||""}">${v}</span>` : `<span class="asg-zero">0</span>`;
   return `
-    <div class="asg-wrap">
-    <table class="asg-table">
+    <div class="asg-wrap" id="asg-wrap">
+    ${restN === rows.length ? `<div class="hint" style="margin:0 0 8px;">이 기간에 미처리 건이 있는 담당자가 없습니다.</div>` : ""}
+    <table class="asg-table ${restN === rows.length ? "asg-allrest" : ""}">
       <thead><tr>
         <th>담당자</th>
         <th class="num">미처리</th>
@@ -3904,7 +4007,7 @@ function renderAssigneeTable(list, rangeText){
       </tr></thead>
       <tbody>
         ${rows.map(r => `
-        <tr class="row-click asg-row ${r.ngOpen > 0 ? "row-ngopen" : (r.delay > 0 ? "row-delay" : "")}" data-person="${esc(r.name)}">
+        <tr class="row-click asg-row ${isRest(r) ? "asg-rest " : ""}${r.ngOpen > 0 ? "row-ngopen" : (r.delay > 0 ? "row-delay" : "")}" data-person="${esc(r.name)}">
           <td><b>${esc(r.name)}</b><span class="asg-dept">${esc(r.dept)}</span></td>
           <td class="num">${n(r.open, "v-warn")}</td>
           <td class="num">${n(r.delay, "v-delay")}</td>
@@ -3914,6 +4017,7 @@ function renderAssigneeTable(list, rangeText){
         </tr>`).join("")}
       </tbody>
     </table>
+    ${restN ? `<button type="button" class="btn btn-block asg-more" id="asg-more" aria-expanded="false">처리할 건이 없는 담당자 ${restN}명 보기</button>` : ""}
     </div>`;
 }
 
@@ -4046,12 +4150,6 @@ function renderDashboardTab(){
       </div>`).join("")}
   </div>
 
-  <div class="card" style="margin-bottom:12px;">
-    <h2 class="dash-chart-title">담당자별 처리 현황</h2>
-    <div class="dash-chart-sub">${esc(pName)} · 지연 많은 순 · 줄을 누르면 그 담당자 건 목록 · 복수 담당 건은 각 담당자에게 모두 집계</div>
-    ${renderAssigneeTable(scoped, range.text)}
-  </div>
-
   <div class="dash-grid" style="margin-bottom:12px;">
     <div class="card" style="margin-bottom:0;">
       <h2 class="dash-chart-title">앞으로 2주 변경 예정 ${plans.length}건</h2>
@@ -4080,10 +4178,18 @@ function renderDashboardTab(){
       <div class="dash-dist-label" style="margin-top:14px;">고객사</div>
       ${renderBreakdownBars(byCust, "#6F7F96")}`}
     </div>
+  </div>
+
+  <div class="card" style="margin:12px 0 0;">
+    <h2 class="dash-chart-title">담당자별 처리 현황</h2>
+    <div class="dash-chart-sub">${esc(pName)} · 지연 많은 순 · 줄을 누르면 그 담당자 건 목록 · 복수 담당 건은 각 담당자에게 모두 집계</div>
+    ${renderAssigneeTable(scoped, range.text)}
   </div>`;
 
   content.querySelectorAll(".seg-btn").forEach(b => b.onclick = () => setDashPeriod(b.dataset.period));
   content.querySelectorAll(".asg-row").forEach(tr => tr.onclick = () => openDashboardSummary("person:" + tr.dataset.person, tr.dataset.person + " 담당 건", true));
+  const am = document.getElementById("asg-more");
+  if(am){ const label = am.textContent; am.onclick = () => { const on = document.getElementById("asg-wrap").classList.toggle("show-rest"); am.textContent = on ? "접기" : label; am.setAttribute("aria-expanded", on ? "true" : "false"); }; }
   content.querySelectorAll(".line-row").forEach(tr => tr.onclick = () => openDashboardSummary("line:" + tr.dataset.line, tr.dataset.line + " 변동점", true));
   content.querySelectorAll(".plan-list li[data-id]").forEach(li => li.onclick = () => openDetailModal(li.dataset.id));
 }
@@ -4217,7 +4323,7 @@ function initBackButtonHandling(){
   if(!appGuardActive){
     appGuardActive = true;
     // 홈(등록) 탭을 히스토리 맨 밑바닥에 깔아둠 — 이게 없으면 모달/탭 이동이 하나도 없을 때 뒤로가기를 가로챌 수 없음
-    history.pushState({ tab: "register" }, "", location.href);
+    history.pushState({ tab: homeTab }, "", location.href);
   }
 
   let syntheticPop = false; // 우리 코드가 모달을 닫으며 스스로 발생시킨 pop인지 표시 (진짜 뒤로가기와 구분용)
@@ -4273,7 +4379,7 @@ function initBackButtonHandling(){
     // 더 되돌아갈 탭이 없는 상태(히스토리 맨 밑바닥)에서 뒤로가기 = 앱을 나가려는 시도
     if(isRegisterFormDirty()){
       // 작성 중인 내용이 있으면 기존처럼 확인창으로 한번 더 확실히 물어봄
-      history.pushState({ tab: "register" }, "", location.href);
+      history.pushState({ tab: homeTab }, "", location.href);
       const leave = window.confirm("지금 나가시면 입력하신 내용이 사라집니다. 정말 나가시겠습니까?");
       if(leave){
         allowExitOnce = true;
@@ -4284,7 +4390,7 @@ function initBackButtonHandling(){
     if(!exitWarningActive){
       // 첫 뒤로가기: 안내만 하고 나가지 않음 (안드로이드 표준 "한번 더 누르면 종료" 패턴)
       exitWarningActive = true;
-      history.pushState({ tab: "register" }, "", location.href);
+      history.pushState({ tab: homeTab }, "", location.href);
       showToast("뒤로 한번 더 누르면 종료됩니다", 2000);
       setTimeout(() => { exitWarningActive = false; }, 2000);
     }
@@ -4847,7 +4953,9 @@ async function startApp(){
   renderMainTabs();
   document.getElementById("content").innerHTML = loadingBlock();
   await Promise.all([loadMaster(), loadDirectory(), loadItems()]);
-  currentTab = "register";
+  // 지금 점검할 내 담당 건이 있으면 점검 화면부터, 없으면 등록 화면부터
+  homeTab = items.some(it => it.status === "등록" && isMyFollow(it) && !isPlanned(it)) ? "inspect" : "register";
+  currentTab = homeTab;
   render();
   startIdleTimer();
   initBackButtonHandling();
